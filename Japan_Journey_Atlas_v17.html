@@ -1,0 +1,1262 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Japan Journey Atlas · JBL Pass Planner · Operator Verification v16</title>
+<link rel="preconnect" href="https://basemaps.cartocdn.com"><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#f4f5f2;--card:#fff;--ink:#202d34;--muted:#697881;--line:#dce1dd;--brand:#146f78;--pink:#e03b88;--rail:#2776c6;--bus:#b375d2;--ferry:#119bb4;--shink:#e1a32b;--bad:#b6472a;--good:#22735f;--shadow:0 12px 40px #172a3210;--btnbg:#fff;--btnactive:#e9f5f5;--warnbg:#fffdf1;--warnline:#d7b87f;--daybg:#f5fbfa;--chipbg:#e8f2f2;--chipbus:#fce7f1;--chiplocal:#eaf1fb;--mapbg:#e5edf0;--outlineSea:#d9eaf1;--outlineLand:#f3f1e9;--outlineCoast:#91adb0;--popupbg:#ffffff;--popupink:#202d34;color-scheme:light}
+:root[data-theme="dark"]{--bg:#12181d;--card:#1b242b;--ink:#e5edf2;--muted:#9aabb5;--line:#2c3943;--brand:#49b4b2;--pink:#ff5fa6;--rail:#6aa8ff;--bus:#c997ff;--ferry:#49c9d3;--shink:#ffbf4f;--bad:#ff8e73;--good:#6bd39c;--shadow:0 18px 40px #00000045;--btnbg:#202b33;--btnactive:#17343b;--warnbg:#332517;--warnline:#b98245;--daybg:#13272a;--chipbg:#183138;--chipbus:#3d1f31;--chiplocal:#1d2b3d;--mapbg:#0f161b;--outlineSea:#0f1d25;--outlineLand:#24323b;--outlineCoast:#6e8796;--popupbg:#202b33;--popupink:#e5edf2;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--brand)}button,select,input,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--btnbg);color:var(--ink);padding:9px 12px;border-radius:10px}button:hover{border-color:var(--brand)}button:disabled{opacity:.45;cursor:not-allowed}.primary{background:var(--brand);border-color:var(--brand);color:white}.ghost{background:transparent}.danger{color:var(--bad)}input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px;min-width:0;color:var(--ink)}input[type=checkbox]{accent-color:var(--brand)}input[type=date]{max-width:170px}label{font-size:12px;font-weight:650;color:var(--muted)}small,.muted{color:var(--muted)}h1,h2,h3,p{margin:0}h1{font-size:21px;letter-spacing:-.5px}h2{font-size:16px}h3{font-size:14px}.app{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:14px;padding:14px;max-width:1750px;margin:auto}.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{font-size:24px;background:var(--brand);color:white;border-radius:13px;padding:5px 12px}.map-card,.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden}.map-card{position:sticky;top:14px;height:calc(100vh - 115px);min-height:520px;display:flex;flex-direction:column}.maptools{padding:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.maptools button{padding:6px 10px;font-size:12px}.maptools button.active{border-color:var(--brand);color:var(--brand);background:var(--btnactive)}#map{flex:1;min-height:350px;background:var(--mapbg)}.mapmsg{position:absolute;left:20px;bottom:35px;z-index:700;background:var(--warnbg);border:1px solid var(--warnline);padding:9px 12px;border-radius:9px;max-width:370px;display:none}.maplegend{padding:9px 12px;display:flex;align-items:center;gap:15px;flex-wrap:wrap;color:var(--muted);font-size:11px}.sw{display:inline-block;width:16px;border-top:3px solid;vertical-align:middle;margin-right:5px}.panel{height:calc(100vh - 115px);min-height:520px;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:15px}.section{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:9px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.row>select{flex:1}.cols{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cols>div{display:flex;flex-direction:column;gap:5px}.chip{padding:3px 8px;border-radius:40px;background:var(--chipbg);color:var(--brand);font-size:11px;font-weight:700}.chip.bus{background:var(--chipbus);color:var(--pink)}.chip.local{background:var(--chiplocal);color:var(--rail)}.card{border:1px solid var(--line);padding:12px;border-radius:12px;display:flex;flex-direction:column;gap:7px}.card.selected{border:2px solid var(--brand);padding:11px}.card.click{cursor:pointer}.route-line{display:flex;gap:8px;align-items:flex-start;font-size:12px;padding:3px 0}.route-line span:first-child{flex:1}.route-line em{font-size:11px;color:var(--muted);font-style:normal}.stat{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.note{font-size:12px;color:var(--muted)}.warning{padding:9px 11px;background:#fff3e9;border-left:3px solid #cd7540;border-radius:6px;font-size:12px;color:#8a431b}.ok{color:var(--good);font-size:12px}.day{border:1px solid var(--line);border-radius:13px;padding:11px;display:flex;flex-direction:column;gap:8px}.day.current{border-color:var(--brand);background:var(--daybg)}.dayhead{display:flex;justify-content:space-between;align-items:center;gap:6px}.dayhead strong{cursor:pointer}.legrow{display:flex;gap:7px;align-items:flex-start;border-top:1px solid var(--line);padding-top:7px}.legtext{flex:1;min-width:0;font-size:12px}.legrow button{padding:2px 7px}.legtime{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}.legtime input{padding:4px;width:100px;font-size:12px}.legtime label{font-size:10px}.legtime input[type=checkbox]{width:auto}.day textarea{width:100%;resize:vertical;min-height:45px}.foot{display:flex;gap:7px;flex-wrap:wrap}.foot button{flex:1;font-size:12px}details summary{cursor:pointer;font-weight:700}details{font-size:12px}#search{width:100%}.faint{opacity:.48}.empty{text-align:center;padding:12px;color:var(--muted)}.leaflet-container{font:12px/1.4 system-ui,sans-serif;background:var(--mapbg)}.leaflet-bar a,.leaflet-bar a:hover{background:var(--card)!important;color:var(--ink)!important;border-bottom-color:var(--line)!important}.leaflet-control-attribution{background:color-mix(in srgb,var(--card) 84%, transparent)!important;color:var(--muted)!important}.leaflet-control-attribution a{color:var(--brand)!important}.leaflet-popup-content-wrapper,.leaflet-popup-tip,.leaflet-tooltip{background:var(--popupbg)!important;color:var(--popupink)!important;border:1px solid var(--line)}.stop-icon{background:white;border:2px solid #436477;border-radius:50%;width:11px;height:11px;box-shadow:0 1px 3px #0003}.stop-icon.hub{background:#e03b88;border-color:white;width:14px;height:14px;box-shadow:0 1px 0 2px #d73b81}.stop-icon.current{background:#166f78;border:3px solid white;width:20px;height:20px;box-shadow:0 0 0 3px #166f78}.stop-icon.target{background:#ffbe40;border-color:#382d24;width:17px;height:17px}@media(max-width:1050px){.app{grid-template-columns:1fr}.map-card{position:relative;top:auto;height:520px}.panel{height:auto;overflow:visible}.top{flex-wrap:wrap}}@media(max-width:600px){.app{padding:8px;gap:8px}.top{padding:8px 3px}.top small{display:none}.map-card{height:420px;min-height:420px}.panel{padding:12px}.cols{grid-template-columns:1fr}.maplegend{gap:8px}}@media print{.top,.map-card,.maptools,.foot,.controls,#routes,.section.settings{display:none!important}.app{display:block;padding:0}.panel{height:auto;box-shadow:none;border:0;overflow:visible}.day{break-inside:avoid}button{display:none!important}}
+
+/* Responsive layout: use viewport space without clipping at common laptop resolutions. */
+html,body{min-width:0;width:100%;overflow-x:hidden}
+.app{width:100%;max-width:none;grid-template-columns:minmax(0,1fr) clamp(335px,34vw,490px);gap:clamp(8px,1vw,14px);padding:clamp(8px,1vw,14px)}
+.app>*{min-width:0}
+.top{min-height:48px}.top>.row{justify-content:flex-end}
+.map-card,.panel{height:calc(100dvh - 92px);min-height:390px}
+.map-card{top:8px}
+.maptools{gap:6px;padding:9px}
+.maptools button{padding:6px 8px}
+.panel{padding:clamp(10px,1.4vw,18px)}
+.cols{min-width:0}
+.cols>div{min-width:0}.cols input,.cols select{width:100%;max-width:100%}
+.card{min-width:0}
+.route-line{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-top:1px solid var(--line)}
+.route-line:first-child{border-top:0}
+.mode-symbol{width:25px;height:25px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;background:var(--chipbg);font-size:14px}
+.route-line .legdetail{min-width:0;overflow-wrap:anywhere}
+.route-line .legdetail strong{color:var(--ink)}
+.route-line .legdetail em{display:block;margin-top:2px;line-height:1.45}
+.route-line .route-n{font-size:10px;font-weight:700;color:var(--muted)}
+.route-line .mode-label{display:inline-block;border-radius:5px;padding:0 5px;margin-right:3px;font-size:10px;font-weight:700;color:var(--ink);background:var(--chipbg)}
+.route-steps{margin-top:7px;border-top:1px solid var(--line);padding-top:5px}
+.route-key{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:11px;color:var(--muted)}
+.route-key span{white-space:nowrap}
+.route-key i{display:inline-block;width:13px;height:4px;vertical-align:middle;border-radius:2px;margin-right:4px}
+.route-hint{font-size:11px;color:var(--muted)}
+#clearSelection{padding:6px 9px}
+#map{min-height:0}
+.maplegend{gap:7px 12px}
+.mapmsg{color:var(--ink)}
+:root[data-theme="dark"] .warning{background:#35271d;color:#ffbe99;border-left-color:#d18a55}
+:root[data-theme="dark"] .primary{color:#102126}
+:root[data-theme="dark"] .stop-icon{border-color:#c4e4f1;background:#2b4354}
+:root[data-theme="dark"] .stop-icon.hub{background:#ff5fa6;border-color:#fff}
+:root[data-theme="dark"] .stop-icon.current{background:#49b4b2;border-color:#fff}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) clamp(315px,38vw,410px)}.maptools{gap:4px}.maptools button{font-size:11px}}
+@media(max-width:780px){.app{grid-template-columns:minmax(0,1fr)}.top{flex-wrap:wrap}.top>.row{justify-content:flex-start}.map-card{position:relative;height:clamp(380px,58dvh,640px);min-height:380px;top:auto}.panel{height:auto;min-height:0;overflow:visible}.map-card,.panel{width:100%}}
+@media(max-width:520px){.app{padding:6px;gap:9px}.map-card{height:50dvh;min-height:350px}.maptools{padding:7px}.maptools button{font-size:11px;padding:5px 7px}#showAllStops{margin:0}.panel{padding:12px}.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.top>.row{gap:5px}.top>.row button{padding:6px 8px;font-size:12px}.maplegend{font-size:10px;gap:5px 8px}.row>select{flex-basis:110px}}
+@media(max-width:370px){.cols{grid-template-columns:1fr}.map-card{min-height:330px}}
+@media print{:root[data-theme="dark"]{color-scheme:light}.panel{height:auto!important}}
+
+.route-index{width:17px;height:17px;border-radius:50%;border:2px solid #e03b88;background:#17222be8;color:#fff;display:flex;align-items:center;justify-content:center;font:700 9px/1 system-ui;box-shadow:0 1px 3px #0005}
+:root[data-theme="dark"] .route-index{background:#eff7ff;color:#192129}
+
+.local-mode-filters{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:9px;background:var(--daybg)}.local-mode-options{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}.local-mode-options label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink);font-weight:600}.local-mode-options input{margin:0}.local-mode-filters[hidden]{display:none!important}.gap-warning{padding:10px 12px;border:1px solid #e0a0a0;border-left:4px solid #c62828;border-radius:9px;background:#fff3f2;color:#7e1d1d;font-size:12px}.gap-warning strong{display:block;font-size:13px;margin-bottom:3px}.gap-warning small{display:block;color:#8b3636;margin-top:4px}.gap-warning .gap-pair{font-weight:750}:root[data-theme="dark"] .gap-warning{background:#351f21;color:#ffd9d9;border-color:#8e4747}:root[data-theme="dark"] .gap-warning small{color:#f0baba}.mode-switch{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.mode-switch button{flex:1;min-width:120px;font-weight:750}.mode-switch button.active{background:var(--btnactive);border-color:var(--brand);color:var(--brand)}.mode-explain{font-size:11px;color:var(--muted);margin-top:5px}.reach-legend{padding:7px 12px;border-top:1px solid var(--line);display:flex;gap:6px 13px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--muted)}.reach-legend strong{color:var(--ink)}.reach-legend i{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:4px;vertical-align:middle}.verified-pill,.est-pill{font-size:10px;padding:2px 6px;border-radius:6px;display:inline-block;font-style:normal;text-decoration:none}.verified-pill{background:#e1f3ed;color:#146749}.est-pill{background:#fff1d9;color:#916008}.verification-note{display:block;font-size:10px;color:var(--muted);margin-top:3px}.table-wrap{overflow-x:auto;margin:7px 0}.audit-table{border-collapse:collapse;width:100%;font-size:11px}.audit-table th,.audit-table td{padding:5px 7px;border:1px solid var(--line);text-align:left;white-space:nowrap}.audit-table th{background:var(--chipbg);color:var(--ink)}:root[data-theme="dark"] .verified-pill{background:#183b31;color:#81deb4}:root[data-theme="dark"] .est-pill{background:#382d1b;color:#f3c477}
+</style></head><body><div class="app"><div class="top"><div class="brand"><div class="logo">日</div><div><h1>Japan Journey Atlas</h1><small>JBL Pass · transport network & itinerary studio</small></div></div><div class="row"><a href="https://japanbuslines.com/en/buspass/" target="_blank" rel="noopener">Official JBL Pass ↗</a><button id="themeToggle" title="Switch light and dark mode">Theme: Light</button><button id="exportJson">Back up plan</button><button id="importJson">Import</button><input type="file" id="fileInput" accept="application/json" hidden></div></div>
+<section class="map-card"><div class="maptools"><button data-filter="all" class="active">All routes</button><button data-filter="jbl">JBL only</button><button data-filter="local">Local only</button><button id="mapFit">Fit Japan</button><button id="clearSelection" title="Clear highlighted stop and route">Clear selection</button><button id="clearStart" title="Remove the selected starting city">Clear start</button><button id="mapStyle" title="Change map background">Map: Terrain</button><label style="margin-left:auto"><input id="showAllStops" type="checkbox"> Show every stop</label></div><div id="map"></div><div id="mapError" class="mapmsg">Map tiles could not load. The planner is switching providers, or will show a built-in geographic outline. Your routes and itinerary will still work.</div><div class="maplegend"><span>Route geometry: <b id="geometryStatus">approximate until refined</b></span><span><i class="sw" style="border-color:#e03b88"></i>JBL Pass</span><span><i class="sw" style="border-color:#2776c6"></i>Rail</span><span><i class="sw" style="border-color:#e1a32b"></i>Shinkansen</span><span><i class="sw" style="border-color:#a978cd"></i>Local bus</span><span><i class="sw" style="border-color:#119bb4;border-top-style:dashed"></i>Ferry</span><span><i class="sw" style="border-color:#78838c;border-top-style:dashed"></i>Walk transfer</span></div><div id="reachLegend" class="reach-legend" style="display:none"><strong>JBL from start:</strong> <span><i style="background:#e03b88"></i>Direct</span><span><i style="background:#e8a317"></i>1 layover</span><span><i style="background:#5b7cfa"></i>2 layovers</span><span><i style="background:#7d8792"></i>3+ layovers</span><span class="muted">Click the starting marker again to clear it</span></div></section>
+<aside class="panel"><div class="controls"><div class="mode-switch" role="group" aria-label="Planning mode"><button type="button" id="modeJbl">🚌 JBL Pass + local</button><button type="button" id="modeLocal">🚆 Local transport only</button></div><p class="mode-explain" id="modeExplain">Combined planning: JBL Pass routes and local transport connections.</p><div class="cols"><div><label for="pass">JBL Pass</label><select id="pass"><option value="3">3-day pass</option><option value="5">5-day pass</option><option value="7">7-day pass</option></select></div><div><label for="passType">Pass type</label><select id="passType"><option value="all">All days</option><option value="weekday">Mon–Thu only</option></select></div></div><div class="cols" style="margin-top:8px"><div><label for="startDate">First itinerary date (optional)</label><input type="date" id="startDate"></div><div><label for="purchaseDate">Purchase date (optional)</label><input type="date" id="purchaseDate"></div></div><label style="display:flex;gap:7px;align-items:center;margin-top:10px"><input id="includeLocal" type="checkbox" checked> Include local transport with JBL routes</label>
+<div class="local-mode-filters" id="localModeFilters" hidden>
+ <label>Local Transport Only · choose modes to include</label>
+ <div class="local-mode-options">
+  <label><input type="checkbox" data-local-mode="train" checked> 🚆 Local / regional rail</label>
+  <label><input type="checkbox" data-local-mode="shinkansen" checked> 🚄 Shinkansen</label>
+  <label><input type="checkbox" data-local-mode="bus" checked> 🚌 Local / highway bus</label>
+  <label><input type="checkbox" data-local-mode="ferry" checked> ⛴ Ferries</label>
+  <label><input type="checkbox" data-local-mode="walk" checked> 🚶 Station / port walks</label>
+ </div>
+ <p class="note">These choices affect route search and the local network shown on the map. Walking links are short station/port transfer connectors, not general walking directions.</p>
+</div>
+<p class="note">JBL routes are imported from your prototype, not live-verified. Other modes have indicative fares/durations; schedules and eligibility must be checked.</p></div>
+<div class="section"><h2>1 · Build your journey</h2><label for="search">Search cities, stations, airports or islands</label><input id="search" list="stopList" placeholder="Try Takayama, Hakodate, Kyoto…" autocomplete="off"><datalist id="stopList"></datalist><div class="cols"><div><label>From</label><select id="from"></select></div><div><label>To</label><select id="to"></select></div></div><div class="row"><button class="primary" id="find">Find connections</button><button id="swap">⇄ Swap</button><label style="margin-left:auto">Optimize <select id="opt"><option value="balanced">Balanced</option><option value="fast">Fastest</option><option value="cheap">Cheapest</option><option value="few">Fewest legs</option></select></label></div><div id="routes" style="display:flex;flex-direction:column;gap:8px"></div></div>
+<div class="section"><div class="row" style="justify-content:space-between"><h2>2 · Day-by-day itinerary</h2><button id="addDay">+ Day</button></div><div id="days" style="display:flex;flex-direction:column;gap:9px"></div><div id="summary"></div><div class="foot"><button id="pdf" class="primary">Export PDF</button><button id="print">Print</button><button id="clear" class="danger">Clear</button></div></div>
+<div class="section settings"><details><summary>Fare verification & route geometry</summary><p style="margin-top:8px">Only fares and journey durations with a linked published source are shown as verified. Unverified internal estimates are hidden from route cards, itinerary rows, map tooltips and PDF exports; the optimizer may still use them as provisional ranking weights. Seasonal prices and schedules are date-aware. A published duration may be a sample departure rather than every service. A verified fare does not guarantee a direct connection from an approximate city-level stop. Geometries are cached after on-demand lookups: buses use routable road geometry, trains use mapped rail tracks, and ferries use mapped route=ferry ways when present. Background lookup is limited to visible map segments to respect community services. If a lookup fails or OSM has no mapped route, the map falls back to an explicitly approximate corridor. None of these lines are navigation charts or confirmed operator paths.</p><div id="operatorDataAudit" class="note" style="margin-top:10px"></div></details><details><summary>Planning guide & accuracy</summary><p style="margin-top:7px">JBL: maximum 3 eligible bus departures on a pass day; at most one overnight bus; 60-minute minimum between consecutive booked buses; the same directed route cannot be booked twice on the same day. Buses departing after midnight through 03:00 count on the previous day. Pass use days need not be consecutive but must fall within one month of purchase. Weekday passes apply Monday–Thursday. Blackout dates differ by product period; check current official terms.</p><p style="margin-top:8px">Route geometry is matched on demand by transport type: local and regional buses use drivable OpenStreetMap road paths through OSRM; trains and shinkansen use connected OpenStreetMap railway ways near the named corridor; ferries use mapped OpenStreetMap <code>route=ferry</code> ways where available. These shapes describe mapped infrastructure, not a verified operator timetable or guaranteed service. If the routing service is unavailable or the relevant OSM line is not mapped, the planner uses an explicitly approximate corridor instead. JBL endpoints may represent broad regions rather than exact stops. Local route search can use internal estimated weights where published operator data is unavailable, but those estimates are hidden from displayed fares and durations. Only linked, dated published fare/time values appear as verified. Many regional train, Shinkansen, city-bus, access-bus and ferry edges still need operator-by-operator verification. The Tomakomai East Port marker is approximate (port-area reference point, not a surveyed berth coordinate); other ferry terminal coordinates may also be approximate. This map is not a navigation chart.</p><p style="margin-top:8px">New: date-aware warnings, editable departure/arrival times, selectable local modes, station/port interchange links, regional access links, disconnected-network diagnostics, interactive real map, JSON backup/import, standard PDF download and responsive display.</p><div style="margin-top:8px"><a target="_blank" rel="noopener" href="https://japanbuslines.com/en/buspass/available-routes.html">Official eligible routes ↗</a> · <a target="_blank" rel="noopener" href="https://www.jreast.co.jp/map/">JR East route maps ↗</a> · <a target="_blank" rel="noopener" href="https://www.jrhokkaido.co.jp/global/english/train/">JR Hokkaido route guide ↗</a></div></details></div>
+</aside></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Original prototype JBL network and legacy local transport retained. The former schematic X/Y map coordinates are NOT used for geolocation. */
+const N={tokyo:["Tokyo, Yokohama, Ueno, Disney",371,354,1],shinjuku:["Shinjuku / Shibuya",364,349,0],kfo:["Kamakura / Fujisawa / Odawara",356,368,0],utsu:["Utsunomiya / Koriyama",380,318,0],niigata:["Niigata",352,282,2],nagano:["Nagano",325,323,0],hakuba:["Hakuba",314,317,0],matsumoto:["Matsumoto",318,336,0],suwa:["Suwa / Okaya",327,345,0],ina:["Ina / Iida",317,358,0],minami:["Minami Alps / Minobu",338,352,0],kiso:["Kisofukushima",309,348,0],toyama:["Toyama / Kanazawa",282,322,0],sendai:["Sendai / Ishinomaki",408,271,1],zao:["Yamagata Zao",394,274,0],hachi:["Hachinohe",426,200,1],misawa:["Misawa Airport",421,189,0],shizuoka:["Shizuoka",331,376,0],nagoya:["Nagoya",285,370,2],mie:["Mie (Ise)",279,391,0],magome:["Magome / Tsumago",305,359,0],shirakawa:["Shirakawa-go",285,335,0],takayama:["Hida-Takayama",296,340,0],gifu:["Gifu",281,362,0],gujo:["Gujo Hirugano",288,352,0],osaka:["Osaka / Kyoto / Kobe",240,385,3],wakayama:["Wakayama / Sakai",231,399,0],himeji:["Himeji",217,380,0],okayama:["Okayama",192,386,0],hiroshima:["Hiroshima",146,395,2],izumo:["Izumo / Matsue",166,366,0],takamatsu:["Takamatsu",199,402,0],matsuyama:["Matsuyama",157,413,0],kochi:["Kochi",180,422,0],muroto:["Muroto / Ikumi / Tachibana",200,430,0],fukuoka:["Fukuoka / Saga",83,420,2],sapporo:["Sapporo",423,118,1],chitose:["New Chitose Airport",433,127,0],asahikawa:["Asahikawa",454,95,0],obihiro:["Obihiro / Tokachi",480,122,0],nemuro:["Nemuro / Attoko / Bekkai / Nakashibetsu",546,108,0],shari:["Shari bus terminal",524,92,0],shiretoko:["Shiretoko Nature Center",537,85,0]};
+const E="tokyo-osaka shinjuku-himeji takayama-shinjuku sendai-tokyo minami-shinjuku niigata-tokyo nagano-tokyo ina-shinjuku hakuba-shinjuku okayama-tokyo osaka-kfo nagoya-osaka niigata-osaka takamatsu-osaka muroto-osaka nagoya-shinjuku ina-nagoya shirakawa-nagoya sendai-nagoya magome-nagoya gujo-nagoya mie-osaka wakayama-tokyo mie-tokyo sendai-shinjuku suwa-shinjuku toyama-tokyo kiso-shinjuku matsumoto-shinjuku hiroshima-tokyo izumo-tokyo utsu-nagoya shizuoka-osaka hiroshima-osaka matsuyama-osaka fukuoka-osaka matsumoto-nagoya takayama-gifu sendai-zao sendai-hachi hachi-misawa matsuyama-takamatsu kochi-matsuyama kochi-takamatsu chitose-obihiro shari-shiretoko sapporo-nemuro asahikawa-chitose".split(" ").map(s=>s.split("-"));
+const LOCAL=[["tokyo","shinjuku","JR train",15,210,0],["tokyo","kfo","JR train to Odawara",85,1600,1],["tokyo","utsu","JR train",100,2000,0],["tokyo","shizuoka","JR train",150,3000,0],["osaka","himeji","JR train",62,1490,1],["himeji","okayama","JR train",60,1500,0],["osaka","okayama","JR train",130,2700,0],["okayama","hiroshima","Shinkansen",40,5610,1],["okayama","takamatsu","JR Marine Liner",60,1550,1],["hiroshima","izumo","Highway bus",225,4500,0],["osaka","wakayama","JR train",60,900,0],["nagoya","gifu","JR train",24,500,0],["nagoya","mie","Kintetsu train",105,3500,0],["takayama","shirakawa","Nohi bus",55,2800,1],["takayama","matsumoto","Nohi / Alpico bus",150,4400,1],["takayama","toyama","Highway bus",135,3800,1],["shirakawa","toyama","Highway bus",75,2400,1],["matsumoto","nagano","JR train",80,1300,0],["nagano","hakuba","Alpico bus",75,1600,0],["sapporo","chitose","JR train",37,1150,1],["sapporo","asahikawa","Highway bus",125,2300,1],["sapporo","obihiro","Highway bus",200,3580,1],["hachi","aomori","Shinkansen",23,3800,1],["fukuoka","kokura","JR train",60,1500,0],["fukuoka","nagasaki","Highway bus",150,2620,1],["fukuoka","kumamoto","Highway bus",135,2500,1],["fukuoka","kagoshima","Shinkansen",80,11420,1],["fukuoka","oita_city","Highway bus",125,3250,1],["fukuoka","miyazaki","Highway bus",300,6500,0],["fukuoka","yufuin","Highway bus",120,3300,1],["kumamoto","kagoshima","Shinkansen",43,7440,1],["beppu","yufuin","Local bus (Beppu)",60,1100,1],["shinjuku","kfo","Odakyu train",85,1000,0],["matsumoto","suwa","JR local train",70,1300,0],["matsumoto","kiso","JR local train",60,1300,0],["nagoya","shizuoka","JR local train",195,3500,0],["kokura","oita_city","JR local train",150,2300,0],["kagoshima","miyazaki","JR train",150,3400,0],["osaka","nara","Kintetsu train",40,680,1],["okayama","kurashiki","JR local train",15,330,0],["hiroshima","miyajima","JR Sanyo Main Line",30,420,0],["utsu","nikko","JR local train",45,760,0],["kumamoto","aso","JR local train",100,1300,1],["kumamoto","aso","Highway bus",120,1800,1],["kagoshima","ibusuki","JR local train",67,1170,1],["kagoshima","ibusuki","JR Ibusuki no Tamatebako",50,2950,1],["kagoshima_port","sakurajima","Ferry",15,240,1],["fukuoka","kumamoto","JR local train",165,2290,1],["fukuoka","kumamoto","Shinkansen",35,5310,1],["fukuoka","oita_city","JR Sonic limited express",120,6380,1],["fukuoka","yufuin","JR Yufuin no Mori",134,5690,1],["sapporo","otaru","JR train",32,750,1],["sapporo","otaru","Highway bus",65,610,1],["sapporo","hakodate","JR Hokuto limited express",210,9440,1],["sapporo","hakodate","Highway bus",285,3660,1],["sapporo","asahikawa","JR Super Kamui",85,5220,1],["aomori_port","hakodate_port","Ferry",220,2660,1,"Tsugaru Kaikyo Ferry"],["aomori_port","hakodate_port","Ferry",240,2500,1,"Seikan Ferry"],["oma","hakodate_port","Ferry",100,2160,1,"Tsugaru Kaikyo Ferry"],["hachi_port","tomakomai","Ferry",480,6000,1,"Silver Ferry"],["sendai_port","tomakomai","Ferry",900,9500,1,"Taiheiyo Ferry"],["nagoya_port","sendai_port","Ferry",1320,8000,1,"Taiheiyo Ferry"],["nagoya_port","tomakomai","Ferry",2400,12000,1,"Taiheiyo Ferry (via Sendai)"],["oarai","tomakomai","Ferry",1110,12000,1,"MOL Sunflower"],["niigata_port","tomakomai","Ferry",1140,11000,1,"Shin Nihonkai Ferry"],["akita_port","tomakomai","Ferry",690,7500,1,"Shin Nihonkai Ferry"],["tsuruga","tomakomai","Ferry",1260,12000,1,"Shin Nihonkai Ferry"],["niigata_port","otaru_port","Ferry",1020,11000,1,"Shin Nihonkai Ferry"],["maizuru","otaru_port","Ferry",1290,12000,1,"Shin Nihonkai Ferry"],["wakkanai","rishiri","Ferry",120,3500,1,"Heartland Ferry"],["wakkanai","rebun","Ferry",150,4000,1,"Heartland Ferry"],["rishiri","rebun","Ferry",60,2000,1,"Heartland Ferry"],["osaka_port","oita","Ferry",720,15000,1,"MOL Sunflower (Osaka-Beppu)"],["kobe_port","oita","Ferry",660,10000,1,"MOL Sunflower (Kobe-Oita)"],["osaka_port","shibushi","Ferry",900,13000,1,"MOL Sunflower"],["osaka_port","shinmoji_port","Ferry",780,8500,1,"Meimon Taiyo Ferry"],["osaka_port","shinmoji_port","Ferry",780,8500,1,"Hankyu Ferry"],["kobe_port","miyazaki_port","Ferry",840,14000,1,"Miyazaki Car Ferry (Kobe)"],["kobe_port","takamatsu_port","Ferry",270,2500,1,"Jumbo Ferry (Kobe)"],["hiroshima_port","matsuyama_port","Ferry",60,9000,1,"Setonaikai Kisen (high-speed boat)"],["hiroshima_port","matsuyama_port","Ferry",180,6000,1,"Setonaikai Kisen (regular ferry)"],["wakayama_port","tokushima_port","Ferry",120,2500,1,"Nankai Ferry"],["yawatahama","oita","Ferry",180,5500,1,"Uwajima Unyu Ferry (to Beppu)"],["yawatahama","usuki","Ferry",120,4000,1,"Uwajima Unyu Ferry"],["tokyo_port","shinmoji_port","Ferry",2070,22000,1,"Ocean Tokyu Ferry"],["tokyo_port","tokushima_port","Ferry",1080,15000,1,"Ocean Tokyu Ferry"],["tokushima_port","shinmoji_port","Ferry",840,12000,1,"Ocean Tokyu Ferry"],["yokosuka","shinmoji_port","Ferry",1260,14000,1,"Tokyo Kyushu Ferry"],["sapporo","tomakomai_station","JR train",75,1800,1,"JR Chitose Line"],["sapporo","tomakomai_station","Highway bus",100,1580,1,"Hokkaido Chuo Bus"],["sapporo","tomakomai_station","JR limited express",60,3000,1,"JR limited express (Muroran Main Line)"],["yawatahama_station","matsuyama","JR local train",110,1430,1,"JR Yosan Line"],["yawatahama_station","matsuyama","JR limited express",45,2500,1,"JR Yosan Line limited express"],["miyazaki","shibushi_station","JR local train",150,2420,1]];
+const LN={"tokyo-kfo-JR train to Odawara":"JR Tokaido Main Line","osaka-himeji-JR train":"JR Kobe Line (Special Rapid)","okayama-hiroshima-Shinkansen":"Sanyo Shinkansen","okayama-takamatsu-JR Marine Liner":"Rapid Marine Liner (Seto-Ohashi Line)","nagoya-gifu-JR train":"JR Tokaido Main Line","sapporo-chitose-JR train":"JR Chitose Line (Rapid Airport)","sapporo-asahikawa-Highway bus":"Hokkaido Chuo / JR Hokkaido / Dohoku Bus","sapporo-obihiro-Highway bus":"Hokkaido Chuo Bus (Obihiro Line)","hachi-aomori-Shinkansen":"Tohoku Shinkansen (Hayabusa/Hayate)","fukuoka-nagasaki-Highway bus":"Nishitetsu bus Kyushu-go","fukuoka-kumamoto-Highway bus":"Highway bus Hinokuni-go","fukuoka-kagoshima-Shinkansen":"Kyushu Shinkansen (Mizuho/Sakura)","fukuoka-oita-Highway bus":"Toyonokuni highway bus","fukuoka-yufuin-Highway bus":"Yufuin-go highway bus (Nishitetsu)","kumamoto-kagoshima-Shinkansen":"Kyushu Shinkansen (Mizuho)","beppu-yufuin-Local bus (Beppu)":"Bus 36 (Kamenoi Bus)","osaka-nara-Kintetsu train":"Kintetsu Nara Line","okayama-kurashiki-JR local train":"JR San'yo Main Line","kumamoto-aso-JR local train":"JR Hohi Main Line","kagoshima-ibusuki-JR local train":"JR Ibusuki-Makurazaki Line","kagoshima-ibusuki-JR Ibusuki no Tamatebako":"Ibusuki no Tamatebako (Ibusuki-Makurazaki Line)","kagoshima-sakurajima-Ferry":"Sakurajima Ferry","fukuoka-kumamoto-JR local train":"JR Kagoshima Main Line","fukuoka-kumamoto-Shinkansen":"Kyushu Shinkansen","fukuoka-oita-JR Sonic limited express":"Limited Express Sonic","fukuoka-yufuin-JR Yufuin no Mori":"Limited Express Yufuin no Mori (Kyudai Main Line)","sapporo-otaru-JR train":"JR Hakodate Main Line (Rapid Airport)","sapporo-otaru-Highway bus":"Chuo Bus / JR Hokkaido Bus","sapporo-hakodate-JR Hokuto limited express":"Limited Express Hokuto","sapporo-hakodate-Highway bus":"Sapporo-Hakodate New-Star Express","sapporo-asahikawa-JR Super Kamui":"Limited Express Super Kamui","takayama-shirakawa-Nohi bus":"Nohi Bus","takayama-matsumoto-Nohi / Alpico bus":"Nohi / Alpico bus"};
+const GPS={"tokyo":["Tokyo Station",35.6812,139.7671],"shinjuku":["Shinjuku Station",35.6909,139.7003],"kfo":["Odawara Station",35.2565,139.1556],"utsu":["Utsunomiya Station",36.5595,139.8984],"niigata":["Niigata Station",37.9122,139.061],"nagano":["Nagano Station",36.6431,138.1886],"hakuba":["Hakuba Station",36.6953,137.8619],"matsumoto":["Matsumoto Station",36.2303,137.9644],"suwa":["Kami-Suwa Station",36.046,138.1164],"ina":["Iida Station",35.5196,137.8217],"minami":["Minobu Station",35.3617,138.4538],"kiso":["Kiso-Fukushima Station",35.8427,137.6931],"toyama":["Toyama Station",36.7012,137.2137],"sendai":["Sendai Station",38.2601,140.8824],"zao":["Zao Onsen",38.1645,140.3988],"hachi":["Hachinohe Station",40.509,141.4885],"misawa":["Misawa Airport",40.7032,141.3683],"shizuoka":["Shizuoka Station",34.9717,138.3892],"nagoya":["Nagoya Station",35.1709,136.8815],"mie":["Ise-shi Station",34.4915,136.7091],"magome":["Magome-juku",35.5261,137.5674],"shirakawa":["Shirakawa-go",36.2578,136.9063],"takayama":["Takayama Station",36.141,137.2521],"gifu":["Gifu Station",35.4093,136.7566],"gujo":["Gujo-Hachiman",35.7475,136.9649],"osaka":["Osaka Station",34.7025,135.4959],"wakayama":["Wakayama Station",34.232,135.191],"himeji":["Himeji Station",34.8277,134.6908],"okayama":["Okayama Station",34.6666,133.9188],"hiroshima":["Hiroshima Station",34.3975,132.4757],"izumo":["Izumoshi Station",35.3615,132.756],"takamatsu":["Takamatsu Station",34.3507,134.0463],"matsuyama":["Matsuyama Station",33.8397,132.7517],"kochi":["Kochi Station",33.5679,133.5439],"muroto":["Muroto Cape",33.2486,134.177],"fukuoka":["Hakata Station (Fukuoka)",33.5897,130.4207],"sapporo":["Sapporo Station",43.0686,141.3508],"chitose":["New Chitose Airport",42.7752,141.6923],"asahikawa":["Asahikawa Station",43.7635,142.3584],"obihiro":["Obihiro Station",42.9181,143.2025],"nemuro":["Nemuro Station",43.3269,145.5828],"shari":["Shiretoko-Shari Station",43.9107,144.6618],"shiretoko":["Shiretoko Nature Center",44.0898,145.0335],"aomori":["Aomori Station",40.8287,140.7346],"kokura":["Kokura Station",33.8868,130.8826],"nagasaki":["Nagasaki Station",32.752,129.87],"kumamoto":["Kumamoto Station",32.7908,130.689],"kagoshima":["Kagoshima-Chuo Station",31.5835,130.5418],"oita":["Beppu Ferry Port",33.29955,131.5036],"miyazaki":["Miyazaki Station",31.9158,131.4314],"yufuin":["Yufuin Station",33.2629,131.3556],"nara":["Kintetsu Nara Station",34.6846,135.8274],"kurashiki":["Kurashiki Station",34.6015,133.7659],"miyajima":["Miyajimaguchi Station",34.3121,132.302],"nikko":["Nikko Station",36.7475,139.6228],"aso":["Aso Station",32.9361,131.0799],"ibusuki":["Ibusuki Station",31.2369,130.6425],"sakurajima":["Sakurajima Ferry Terminal",31.59,130.6025],"hakodate":["Hakodate Station",41.7737,140.7264],"otaru":["Otaru Station",43.1973,140.9937],"tomakomai":["Tomakomai West Port Ferry Terminal",42.6346,141.622],"oarai":["Oarai Ferry Terminal",36.309,140.572],"tsuruga":["Tsuruga Port (approx)",35.667,136.074],"maizuru":["Maizuru Port (approx)",35.473,135.367],"akita":["Akita Station",39.7168,140.1297],"oma":["Oma Ferry Terminal",41.5245,140.9071],"tokushima":["Tokushima Station",34.0742,134.551],"yawatahama":["Yawatahama Port",33.46,132.413],"usuki":["Usuki Port",33.119,131.803],"shibushi":["Shibushi Port",31.467,131.105],"yokosuka":["Yokosuka Port",35.281,139.671],"wakkanai":["Wakkanai Port",45.4165,141.6793],"rishiri":["Rishiri Island (Oshidomari)",45.2425,141.23],"rebun":["Rebun Island (Kafuka)",45.2988,141.047],"kyoto":["Kyoto Station",34.9858,135.7588],"kobe":["Sannomiya (Kobe)",34.6943,135.1952],"shin_osaka":["Shin-Osaka Station",34.7335,135.5002],"yokohama":["Yokohama Station",35.466,139.622],"kamakura":["Kamakura Station",35.3192,139.5504],"atami":["Atami Station",35.1036,139.0778],"fuji":["Mishima Station",35.1264,138.9105],"hamamatsu":["Hamamatsu Station",34.7037,137.7344],"toyohashi":["Toyohashi Station",34.7628,137.382],"maibara":["Maibara Station",35.3144,136.2903],"otsu":["Otsu Station",35.0031,135.8649],"kanazawa":["Kanazawa Station",36.5781,136.6483],"fukui":["Fukui Station",36.0614,136.2239],"joetsu":["Joetsu-Myoko Station",37.0816,138.2486],"karuizawa":["Karuizawa Station",36.3429,138.6351],"ueda":["Ueda Station",36.3966,138.249],"takasaki":["Takasaki Station",36.3229,139.0123],"omiya":["Omiya Station",35.9068,139.6239],"mito":["Mito Station",36.3707,140.476],"narita":["Narita Airport",35.772,140.3929],"haneda":["Haneda Airport",35.5494,139.7798],"chiba":["Chiba Station",35.613,140.1129],"kawagoe":["Kawagoe Station",35.9075,139.4824],"kofu":["Kofu Station",35.6672,138.5686],"fujikawaguchiko":["Kawaguchiko Station",35.4982,138.7684],"fujisan":["Mt Fuji 5th Station",35.3941,138.7337],"numazu":["Numazu Station",35.103,138.86],"kanazawa2":["Wakura Onsen Station",37.0894,136.92],"himi":["Himi Station",36.8577,136.9821],"kurobe":["Kurobe-Unazukionsen Station",36.8742,137.487],"tateyama":["Tateyama Station",36.5828,137.4451],"hida_furukawa":["Hida-Furukawa Station",36.236,137.188],"gero":["Gero Station",35.8067,137.2398],"nakatsugawa":["Nakatsugawa Station",35.5,137.5052],"tsumago":["Tsumago-juku",35.5758,137.5954],"matsue":["Matsue Station",35.4636,133.0635],"yonago":["Yonago Station",35.424,133.3361],"tottori":["Tottori Station",35.4936,134.2254],"fukuyama":["Fukuyama Station",34.4894,133.3616],"onomichi":["Onomichi Station",34.4041,133.1939],"mihara":["Mihara Station",34.4001,133.0822],"iwakuni":["Iwakuni Station",34.1706,132.2255],"yamaguchi":["Shin-Yamaguchi Station",34.0938,131.3983],"shimonoseki":["Shimonoseki Station",33.95,130.923],"uwajima":["Uwajima Station",33.225,132.566],"imabari":["Imabari Station",34.0644,132.993],"niihama":["Niihama Station",33.949,133.294],"kotohira":["Kotohira Station",34.1905,133.8234],"naruto":["Naruto Station",34.1799,134.608],"ankona":["Anan Station",33.9194,134.6593],"saga":["Saga Station",33.2643,130.3],"karatsu":["Karatsu Station",33.4464,129.9686],"arita":["Arita Station",33.1895,129.8795],"sasebo":["Sasebo Station",33.1638,129.7259],"unzen":["Unzen Onsen",32.741,130.262],"shimabara":["Shimabara Port",32.7805,130.3758],"isahaya":["Isahaya Station",32.8466,130.042],"shin_tosu":["Shin-Tosu Station",33.3691,130.4898],"kurume":["Kurume Station",33.3199,130.5016],"hita":["Hita Station",33.3173,130.9375],"beppu":["Beppu Station",33.2794,131.5005],"oita_city":["Oita Station",33.2332,131.6065],"usuki_station":["Usuki Station",33.1183,131.8049],"saiki":["Saiki Station",32.9656,131.902],"nobeoka":["Nobeoka Station",32.5856,131.6728],"hitoyoshi":["Hitoyoshi Station",32.216,130.756],"yatsushiro":["Shin-Yatsushiro Station",32.5176,130.6354],"shin_minamata":["Shin-Minamata Station",32.204,130.4307],"kirishima":["Kirishima-Jingu Station",31.8175,130.8442],"miyakonjo":["Miyakonojo Station",31.7382,131.0732],"nichinan":["Nichinan Station",31.6021,131.3785],"kushiro":["Kushiro Station",42.99,144.3817],"abashiri":["Abashiri Station",44.0197,144.2542],"kitami":["Kitami Station",43.8057,143.8967],"bihoro":["Bihoro Station",43.8377,144.1065],"furano":["Furano Station",43.3473,142.3911],"biei":["Biei Station",43.5912,142.4611],"noboribetsu":["Noboribetsu Station",42.4524,141.1805],"toyako":["Toyako Station",42.5504,140.7638],"niseko":["Niseko Station",42.8086,140.6845],"kutchan":["Kutchan Station",42.9013,140.7588],"yoichi":["Yoichi Station",43.1869,140.7948],"rumoi":["Rumoi",43.9407,141.6379],"monbetsu":["Monbetsu",44.3559,143.354],"engaru":["Engaru Station",44.0596,143.5208],"wakkanai2":["Minami-Wakkanai Station",45.3971,141.6838],"morioka":["Morioka Station",39.7017,141.1366],"ichinoseki":["Ichinoseki Station",38.926,141.1385],"kitakami":["Kitakami Station",39.2817,141.1228],"shin_aomori":["Shin-Aomori Station",40.8261,140.6933],"shin_hakodate_hokuto":["Shin-Hakodate-Hokuto Station",41.9045,140.6488],"hirosaki":["Hirosaki Station",40.5986,140.485],"akita2":["Omagari Station",39.4656,140.4792],"yamagata":["Yamagata Station",38.2488,140.3274],"fukushima":["Fukushima Station",37.754,140.4598],"koriyama":["Koriyama Station",37.3984,140.3883],"aizuwakamatsu":["Aizu-Wakamatsu Station",37.5083,139.9302],"sakata":["Sakata Station",38.9218,139.8453],"tsuruoka":["Tsuruoka Station",38.7394,139.8351],"okinawa_naha":["Naha (Okinawa)",26.2124,127.6792],"amami":["Naze Port (Amami Oshima)",28.378,129.494],"yakushima":["Miyanoura Port (Yakushima)",30.4275,130.5725],"tanegashima":["Nishinoomote Port (Tanegashima)",30.7345,130.997]};
+const CORRIDORS=[["train","JR Tokaido Main Line",["tokyo","yokohama","atami","fuji","shizuoka","hamamatsu","toyohashi","nagoya","gifu","maibara","otsu","kyoto","osaka","kobe","himeji","okayama","kurashiki"],75],["train","JR Yokosuka Line",["tokyo","yokohama","kamakura"],55],["train","JR Chuo Main Line",["shinjuku","kofu","suwa","matsumoto"],68],["train","JR Shinonoi / Oito Line",["matsumoto","nagano","hakuba"],65],["train","JR Takayama Main Line",["gifu","gero","takayama","hida_furukawa","toyama"],65],["train","JR Hokuriku Main Line / local",["kanazawa","fukui","tsuruga","maibara"],65],["train","IR Ishikawa / Ainokaze",["kanazawa","toyama","himi"],60],["train","JR Sanyo Main Line",["himeji","okayama","fukuyama","onomichi","mihara","hiroshima","iwakuni","yamaguchi","shimonoseki","kokura"],69],["train","JR Sanin Main Line",["kyoto","maizuru","yonago","matsue","izumo"],55],["train","JR Yosan Line",["takamatsu","niihama","imabari","matsuyama","yawatahama_station","uwajima"],65],["train","JR Dosan Line",["okayama","kotohira","kochi"],65],["train","JR Naruto / Kotoku Line",["takamatsu","naruto","tokushima","ankona"],55],["train","JR Kagoshima Main Line",["kokura","fukuoka","kurume","saga"],75],["train","JR Nagasaki Main Line",["fukuoka","shin_tosu","saga","isahaya","nagasaki"],70],["train","JR Sasebo Line",["saga","arita","sasebo"],65],["train","JR Kyudai Main Line",["kurume","hita","yufuin","oita_city"],60],["train","JR Nippo Main Line",["kokura","oita_city","usuki_station","saiki","nobeoka","miyazaki","miyakonjo","kirishima","kagoshima"],67],["train","JR Hohi Main Line",["kumamoto","aso","oita_city"],55],["train","JR Kagoshima Main Line (south)",["fukuoka","kurume","kumamoto","yatsushiro","shin_minamata","kagoshima"],70],["train","JR Ibusuki-Makurazaki Line",["kagoshima","ibusuki"],62],["train","JR Chitose Line",["sapporo","minami_chitose","chitose","tomakomai_station"],66],["train","JR Hakodate Main Line",["sapporo","otaru","yoichi","kutchan","niseko"],52],["train","JR Furano Line",["asahikawa","biei","furano"],55],["train","JR Sekisho / Nemuro Main Line",["minami_chitose","shintoku","obihiro","kushiro"],62],["train","JR Sekihoku Main Line",["asahikawa","kamikawa","engaru","kitami","bihoro","abashiri"],56],["train","JR Soya Main Line",["asahikawa","nayoro","wakkanai2","wakkanai_sta"],90],["train","JR Tohoku Main Line",["tokyo","omiya","utsu","koriyama","fukushima","sendai","furukawa","ichinoseki","kitakami","hanamaki","morioka"],68],["train","JR Ou Main Line",["fukushima","yamagata","yamagata_tendo","yamagata_murayama","yamagata_oishida","shinjo","yokote","akita2","kakunodate","akita","odate","hirosaki","aomori"],58],["train","JR Uetsu Main Line",["niigata","murakami","tsuruoka","sakata","kisakata","akita"],65],["train","JR Banetsu West Line",["niigata","aizuwakamatsu","koriyama"],55],["train","JR Nikko Line",["utsu","nikko"],55],["train","JR Narita Line",["tokyo","chiba","narita"],65],["shinkansen","Tokaido Shinkansen",["tokyo","shin_osaka"],195],["shinkansen","Tokaido / Sanyo Shinkansen",["tokyo","shizuoka","hamamatsu","nagoya","kyoto","shin_osaka","himeji","okayama","fukuyama","hiroshima","yamaguchi","kokura","fukuoka"],190],["shinkansen","Kyushu Shinkansen",["fukuoka","shin_tosu","kurume","kumamoto","yatsushiro","shin_minamata","kagoshima"],185],["shinkansen","Nishi Kyushu Shinkansen",["isahaya","nagasaki"],170],["shinkansen","Tohoku Shinkansen",["tokyo","omiya","utsu","koriyama","fukushima","sendai","ichinoseki","kitakami","morioka","hachi","shin_aomori"],210],["shinkansen","Hokkaido Shinkansen",["shin_aomori","shin_hakodate_hokuto"],60],["shinkansen","Hokuriku Shinkansen",["tokyo","omiya","takasaki","karuizawa","ueda","nagano","joetsu","toyama","kanazawa","fukui","tsuruga"],180],["shinkansen","Joetsu Shinkansen",["tokyo","omiya","takasaki","niigata"],195],["shinkansen","Yamagata Shinkansen",["fukushima","yamagata"],115],["shinkansen","Akita Shinkansen",["morioka","kakunodate","akita2","akita"],125],["bus","Alpico / Nohi regional bus",["matsumoto","takayama","shirakawa","kanazawa"],50],["bus","Kawaguchiko / Mt Fuji bus",["shinjuku","fujikawaguchiko","fujisan"],48],["bus","Highland / regional bus",["kofu","fujikawaguchiko"],45],["bus","Nohi regional bus",["takayama","shirakawa","kanazawa"],42],["bus","Gujo Hachiman local / regional",["gifu","gujo","takayama"],43],["bus","Nohi / Kaetsuno local bus",["toyama","shirakawa"],46],["bus","Nishitetsu / regional",["fukuoka","yufuin","beppu","oita_city"],49],["bus","Kamenoi Bus / local",["beppu","yufuin"],37],["bus","Kyushu local / regional",["kumamoto","aso"],46],["bus","Shiretoko / Abashiri area bus",["abashiri","shari","shiretoko"],43],["bus","Hokkaido regional bus",["sapporo","furano","asahikawa"],48],["bus","Hokkaido / Eastern routes",["kushiro","shari","abashiri"],49],["bus","Nikko local / Tobu bus",["nikko"],40],["bus","Yakushima local bus",["yakushima"],35],["ferry","Kagoshima–Amami–Naha ferry corridor (verify operator/port)",["kagoshima","amami","okinawa_naha"],38],["ferry","Kagoshima–Tanegashima–Yakushima ferry corridor (verify sailing)",["kagoshima","tanegashima","yakushima"],35],["bus","Shimanami Kaido regional connection (verify schedule)",["onomichi","imabari"],43],["bus","Willer/airport access (verify)",["tokyo","haneda"],40],["train","Keikyu / airport transfer",["yokohama","haneda"],65],["train","JR Airport Narita / regional",["chiba","narita"],67],["train","JR Kansai region",["osaka","nara","kyoto"],55],["train","JR Sagano Line",["kyoto","maizuru"],55],["train","JR coastal local",["hiroshima","miyajima","iwakuni"],65],["train","JR Kobe local",["kobe","himeji"],66],["train","JR Oito Line",["matsumoto","hakuba"],52],["train","Kintetsu line",["nagoya","mie"],65],["train","Kintetsu Nara Line",["osaka","nara"],60],["train","JR Hokuriku local",["toyama","kurobe"],58]];
+
+// Dense urban local-transport layer: real station-area coordinates and indicative links.
+// These are planning connections, not live timetables; check operator maps and service notices.
+Object.assign(GPS,{
+ tokyo_ueno:["Ueno Station",35.7138,139.7773],tokyo_akihabara:["Akihabara Station",35.6984,139.7731],tokyo_kinshicho:["Kinshicho Station",35.6969,139.8145],tokyo_asakusa:["Asakusa Station",35.7118,139.7963],tokyo_ikebukuro:["Ikebukuro Station",35.7295,139.7109],tokyo_shibuya:["Shibuya Station",35.658,139.7016],tokyo_shinagawa:["Shinagawa Station",35.6285,139.7387],tokyo_shimbashi:["Shimbashi Station",35.6663,139.758],tokyo_odaiba:["Tokyo Teleport Station",35.627,139.777],tokyo_ryogoku:["Ryogoku Station",35.6965,139.7936],tokyo_ikegami:["Gotanda Station",35.6264,139.7236],tokyo_nakano:["Nakano Station",35.7057,139.6658],tokyo_ogikubo:["Ogikubo Station",35.7048,139.6201],tokyo_kichijoji:["Kichijoji Station",35.7031,139.5795],tokyo_ebisu:["Ebisu Station",35.6467,139.7101],tokyo_meguro:["Meguro Station",35.6339,139.7158],
+ osaka_tennoji:["Tennoji Station",34.6473,135.5137],osaka_namba:["Osaka-Namba Station",34.6671,135.5008],osaka_shinsekai:["Dobutsuen-mae Station",34.6491,135.5068],osaka_tsuruhashi:["Tsuruhashi Station",34.6655,135.531],osaka_kyobashi:["Kyobashi Station",34.6967,135.5348],osaka_umeda:["Umeda Station",34.7024,135.4959],osaka_hommachi:["Hommachi Station",34.6813,135.5],osaka_bentencho:["Bentencho Station",34.6692,135.4638],osaka_osakako:["Osakako Station",34.6535,135.4288],osaka_sakai:["Sakai Station",34.5819,135.4728],osaka_universal:["Universal City Station",34.6673,135.4397],osaka_shinimamiya:["Shin-Imamiya Station",34.6491,135.5016],
+ kyoto_saiin:["Saiin Station",35.0037,135.7315],kyoto_nijo:["Nijo Station",35.0188,135.7428],kyoto_karasuma:["Karasuma Station",35.0037,135.759],kyoto_gion:["Gion-Shijo Station",35.0036,135.772],kyoto_tofukuji:["Tofukuji Station",34.9813,135.772],kyoto_arashiyama:["Saga-Arashiyama Station",35.0189,135.6814],
+ nagoya_sakae:["Sakae Station",35.1681,136.9086],nagoya_kanayama:["Kanayama Station",35.1428,136.9007],nagoya_fushimi:["Fushimi Station",35.1687,136.8972],nagoya_imaike:["Imaike Station",35.1694,136.936],nagoya_ozone:["Ozone Station",35.191,136.937],
+ fukuoka_tenjin:["Tenjin Station",33.5902,130.3987],fukuoka_nishijin:["Nishijin Station",33.5835,130.3604],fukuoka_fukudaimae:["Fukudaimae Station",33.5488,130.3618],fukuoka_nakasu:["Nakasu-Kawabata Station",33.5933,130.4063],fukuoka_airport:["Fukuoka Airport Station",33.5902,130.4478],
+ sapporo_odori:["Odori Station",43.0608,141.3545],sapporo_susukino:["Susukino Station",43.0553,141.3535],sapporo_nakajima:["Nakajima-Koen Station",43.0488,141.3553],sapporo_shiroishi:["Shiroishi Station",43.0544,141.4135]
+});
+const URBAN=[
+ ["train","Tokyo JR Yamanote Line",["tokyo","tokyo_shimbashi","tokyo_shinagawa","tokyo_ebisu","tokyo_shibuya","shinjuku","tokyo_ikebukuro","tokyo_ueno","tokyo_akihabara","tokyo"],52],
+ ["train","Tokyo JR Chuo-Sobu / Chuo Line",["tokyo_akihabara","tokyo_ryogoku","tokyo_kinshicho"],48],
+ ["train","Tokyo JR Chuo Line local",["shinjuku","tokyo_nakano","tokyo_ogikubo","tokyo_kichijoji"],50],
+ ["train","Tokyo Metro Ginza / Asakusa access",["tokyo_ueno","tokyo_asakusa","tokyo_akihabara","tokyo"],42],
+ ["train","Tokyo Metro Hibiya / Namboku access",["tokyo_ikegami","tokyo_ebisu","tokyo_meguro"],42],
+ ["train","Tokyo waterfront / Rinkai access",["tokyo_shimbashi","tokyo_odaiba"],40],
+ ["train","Osaka Loop Line",["osaka","osaka_kyobashi","osaka_tsuruhashi","osaka_tennoji","osaka_shinimamiya","osaka"],48],
+ ["train","Osaka Metro Midosuji Line",["osaka_umeda","osaka_hommachi","osaka_namba","osaka_tennoji"],40],
+ ["train","Osaka Metro Chuo Line",["osaka_hommachi","osaka_bentencho","osaka_osakako"],38],
+ ["train","Osaka JR Yumesaki Line",["osaka","osaka_universal"],30],
+ ["train","Osaka Nankai / Sakai local access",["osaka_namba","osaka_shinimamiya","osaka_sakai"],38],
+ ["train","Kyoto municipal / JR local access",["kyoto","kyoto_karasuma","kyoto_gion","kyoto_tofukuji"],35],
+ ["train","Kyoto JR Sagano Line",["kyoto","kyoto_nijo","kyoto_saiin","kyoto_arashiyama"],35],
+ ["train","Nagoya Municipal Higashiyama Line",["nagoya","nagoya_fushimi","nagoya_sakae","nagoya_imaike"],34],
+ ["train","Nagoya Meijo / Meiko access",["nagoya_sakae","nagoya_ozone","nagoya_kanayama"],36],
+ ["train","Nagoya JR / Meitetsu local access",["nagoya","nagoya_kanayama"],28],
+ ["train","Fukuoka Subway Airport Line",["fukuoka","fukuoka_nakasu","fukuoka_tenjin","fukuoka_nishijin","fukuoka_airport"],32],
+ ["train","Fukuoka Subway Nanakuma Line",["fukuoka_tenjin","fukuoka_fukudaimae"],30],
+ ["train","Sapporo Subway Namboku Line",["sapporo","sapporo_odori","sapporo_susukino","sapporo_nakajima"],30],
+ ["train","Sapporo Subway Tozai / local access",["sapporo_odori","sapporo_shiroishi"],28]
+];
+CORRIDORS.push(...URBAN);
+
+// Northern Japan intercity expansion. Added stops are regional towns / transfer points,
+// not extra neighbourhood or metro stations. Links are indicative planning edges, not live timetables.
+Object.assign(GPS,{
+ // Yamagata–Shonai / inland Tohoku connectors
+ yamagata_tendo:["Tendo Station",38.3624,140.3692],
+ yamagata_murayama:["Murayama Station",38.4784,140.3862],
+ yamagata_oishida:["Oishida Station",38.5928,140.3763],
+ shinjo:["Shinjo Station",38.7640,140.3010],
+ amarume:["Amarume Station",38.8432,139.9042],
+ yamadera:["Yamadera Station",38.3090,140.4360],
+ furukawa:["Furukawa Station",38.5710,140.9670],
+ naruko_onsen:["Naruko-Onsen Station",38.7440,140.7180],
+ murakami:["Murakami Station",38.2238,139.4788],
+ kisakata:["Kisakata Station",39.2030,139.9040],
+ // Akita / Aomori / Iwate regional corridors
+ yokote:["Yokote Station",39.3110,140.5680],
+ hotto_yuda:["Hotto-Yuda Station",39.3170,140.7700],
+ kakunodate:["Kakunodate Station",39.5915,140.5680],
+ hanamaki:["Hanamaki Station",39.3930,141.1160],
+ tono:["Tono Station",39.3270,141.5340],
+ kamaishi:["Kamaishi Station",39.2755,141.8850],
+ hirosaki:["Hirosaki Station",40.5986,140.4850],
+ goshogawara:["Goshogawara Station",40.8080,140.4460],
+ fukaura:["Fukaura Station",40.6480,139.9300],
+ noshiro:["Noshiro Station",40.2040,140.0270],
+ oga:["Oga Station",39.8860,139.8470],
+ odate:["Odate Station",40.2720,140.5640],
+ kazuno_hanawa:["Kazuno-Hanawa Station",40.1850,140.7870],
+ koma:["Koma Station",39.8820,141.0800],
+ kuji:["Kuji Station",40.1900,141.7750],
+ noheji:["Noheji Station",40.8600,141.1300],
+ // Hokkaido long-distance and eastern regional junctions
+ iwamizawa:["Iwamizawa Station",43.1960,141.7750],
+ takikawa:["Takikawa Station",43.5588,141.9100],
+ fukagawa:["Fukagawa Station",43.7200,142.0400],
+ nayoro:["Nayoro Station",44.3560,142.4630],
+ wakkanai_sta:["Wakkanai Station",45.4155,141.6730],
+ tomakomai_station:["Tomakomai Station",42.6395,141.5959],
+ yawatahama_station:["Yawatahama Station",33.45817,132.4360],
+ kamikawa:["Kamikawa Station",43.8480,142.7700],
+ shintoku:["Shintoku Station",42.8890,142.8880],
+ minami_chitose:["Minami-Chitose Station",42.8220,141.6510],
+ shibecha:["Shibecha Station",43.3030,144.6000],
+ kawayu_onsen:["Kawayu-Onsen Station",43.5680,144.4360],
+ akkeshi:["Akkeshi Station",43.1070,144.8500]
+});
+// Correct the readable id spelling for Akkeshi (kept separate from the town's display name).
+
+
+const NORTH_INTERCITY=[
+ ["train","JR Ou Main Line / Yamagata Shinkansen (Yamagata–Shinjo)",["yamagata","shinjo"],90],
+ ["train","JR Muroran / Hakodate Main Lines",["tomakomai_station","noboribetsu","toyako","hakodate"],62],
+ ["train","JR Rikuu-West / Uetsu Main Line (Shinjo–Sakata corridor)",["shinjo","amarume","sakata"],85],
+ ["train","JR Senzan Line",["sendai","yamadera","yamagata"],58],
+ ["train","JR Rikuu-East Line",["furukawa","naruko_onsen","shinjo"],48],
+ ["train","JR Kitakami Line",["kitakami","hotto_yuda","yokote"],46],
+ ["train","JR Kamaishi Line",["hanamaki","tono","kamaishi"],45],
+ ["train","JR Gono Line",["hirosaki","goshogawara","fukaura","noshiro"],43],
+ ["train","JR Oga Line",["akita","oga"],52],
+ ["train","JR Hanawa Line",["odate","kazuno_hanawa","koma"],45],
+ ["train","IGR Iwate Galaxy Railway",["koma","morioka"],62],
+ ["train","JR Hachinohe Line",["hachi","kuji"],44],
+ ["train","Aoimori Railway",["hachi","noheji","aomori"],62],
+ // Hokkaido's operational passenger corridors, based on JR Hokkaido's current line map / route guides.
+ ["train","JR Hakodate Main Line (Sapporo–Asahikawa)",["sapporo","iwamizawa","takikawa","fukagawa","asahikawa"],66],
+ ["train","JR Senmo Line",["kushiro","shibecha","kawayu_onsen","shari","abashiri"],48],
+ ["train","JR Hanasaki Line",["kushiro","akkeshi","nemuro"],46],
+];
+CORRIDORS.push(...NORTH_INTERCITY);
+
+// Additional regional links and distinct ferry / interchange nodes added after the audit.
+Object.assign(GPS,{
+ // JR / private railway and regional bus transfer stations
+ nagiso:["Nagiso Station",35.5988,137.6058],
+ meinohama:["Meinohama Station",33.5832,130.3244],
+ fukuchiyama:["Fukuchiyama Station",35.2967,135.1181],
+ toyooka:["Toyooka Station",35.5447,134.8212],
+ maizuru_station:["Nishi-Maizuru Station",35.4475,135.3332],
+ dentetsu_toyama:["Dentetsu-Toyama Station",36.7005,137.2137],
+ shimabara_station:["Shimabara Station",32.7880,130.3708],
+ shibushi_station:["Shibushi Station",31.4695,131.0990],
+ hitoyoshi_ic:["Hitoyoshi IC Bus Stop",32.2168,130.7595],
+ // Ferry terminals: deliberately separate from the similarly named city rail stations
+ aomori_port:["Aomori Ferry Terminal",40.8346,140.7336],
+ hakodate_port:["Hakodate Ferry Terminal",41.7877,140.7044],
+ niigata_port:["Niigata East Port Ferry Terminal",37.9580,139.1780],
+ otaru_port:["Otaru Ferry Terminal",43.2010,141.0120],
+ akita_port:["Akita Port Ferry Terminal",39.7600,140.0620],
+ sendai_port:["Sendai Ferry Terminal",38.2650,141.0220],
+ nagoya_port:["Nagoya Ferry Terminal",35.0870,136.8780],
+ osaka_port:["Osaka Nanko Ferry Terminal",34.6380,135.4140],
+ kobe_port:["Kobe Rokko Island Ferry Terminal",34.6890,135.2650],
+ tokyo_port:["Tokyo Ferry Terminal",35.6150,139.7890],
+ tokushima_port:["Tokushima Ferry Terminal",34.0660,134.5900],
+ wakayama_port:["Wakayama Port Ferry Terminal",34.2190,135.1510],
+ hiroshima_port:["Hiroshima Ujina Ferry Terminal",34.3530,132.4600],
+ matsuyama_port:["Matsuyama Ferry Terminal",33.8610,132.7020],
+ kagoshima_port:["Kagoshima Port Ferry Terminal",31.5900,130.5600],
+ miyazaki_port:["Miyazaki Ferry Terminal",31.8700,131.4500],
+ shinmoji_port:["Shinmoji Ferry Terminal",33.9130,130.9930],
+ hachi_port:["Hachinohe Ferry Terminal",40.5270,141.5260],
+ kumamoto_port:["Kumamoto Ferry Terminal",32.7650,130.6920],
+ takamatsu_port:["Takamatsu Ferry Terminal",34.3500,134.0500],
+ miyajimaguchi_port:["Miyajimaguchi Ferry Terminal",34.3120,132.3020],
+ miyajima_island_port:["Miyajima Ferry Terminal",34.3000,132.3200]
+});
+// Correct formerly mislabelled route sequences and restore all isolated regional stops.
+const setCorridorNodes=(name,nodes)=>{const r=CORRIDORS.find(x=>x[1]===name);if(r)r[2]=nodes;};
+setCorridorNodes("JR Tokaido Main Line",["tokyo","yokohama","atami","numazu","fuji","shizuoka","hamamatsu","toyohashi","nagoya","gifu","maibara","otsu","kyoto","osaka","kobe","himeji","okayama","kurashiki"]);
+setCorridorNodes("JR Sanin Main Line",["kyoto","fukuchiyama","toyooka","tottori","yonago","matsue","izumo"]);
+setCorridorNodes("JR Chuo Main Line",["shinjuku","kofu","suwa","matsumoto"]);
+setCorridorNodes("JR Chitose Line",["sapporo","minami_chitose","chitose","tomakomai_station"]);
+setCorridorNodes("JR Soya Main Line",["asahikawa","nayoro","wakkanai2","wakkanai_sta"]);
+setCorridorNodes("JR Kagoshima Main Line (south)",["fukuoka","kurume","kumamoto","yatsushiro","shin_minamata","kagoshima"]);
+const AUDIT_CORRIDORS=[
+ ["train","JR Joban Line (Ueno–Mito)",["tokyo_ueno","mito"],72],
+ ["train","JR Kawagoe Line (Omiya–Kawagoe)",["omiya","kawagoe"],42],
+ ["train","Nanao Line / IR Ishikawa Railway (Kanazawa–Wakura Onsen)",["kanazawa","kanazawa2"],65],
+ ["train","Toyama Chihou Railway Tateyama Line",["dentetsu_toyama","tateyama"],55],
+ ["train","JR Chuo Main Line West (Nagoya–Matsumoto)",["nagoya","nakatsugawa","nagiso","kiso","matsumoto"],60],
+ 
+ ["train","JR Maizuru Line",["fukuchiyama","maizuru_station"],42],
+ ["train","JR Chikuhi Line / Fukuoka Airport Line through-service",["fukuoka_airport","fukuoka","fukuoka_nakasu","fukuoka_tenjin","fukuoka_nishijin","meinohama","karatsu"],52],
+ ["train","Shimabara Railway Line",["isahaya","shimabara_station"],46],
+ ["train","JR Nichinan Line",["miyazaki","nichinan","shibushi_station"],52],
+ ["bus","Nakasendo Kitaena Bus (Nakatsugawa–Magome)",["nakatsugawa","magome"],36],
+ ["bus","Nakasendo local bus (Magome–Tsumago)",["magome","tsumago"],30],
+ ["bus","Nakasendo local bus (Tsumago–Nagiso Station)",["tsumago","nagiso"],24],
+ ["bus","Shimatetsu Bus (Isahaya–Unzen)",["isahaya","unzen"],42],
+ ["bus","Shimatetsu Bus (Shimabara–Unzen)",["shimabara_station","unzen"],38],
+ ["bus","Expressway bus (Shin-Yatsushiro–Hitoyoshi IC)",["yatsushiro","hitoyoshi_ic"],40],
+ ["bus","Hitoyoshi local access bus / taxi link",["hitoyoshi_ic","hitoyoshi"],12],
+ ["bus","Hokkaido Chuo Bus (Sapporo–Rumoi)",["sapporo","rumoi"],155],
+ ["bus","Hokkaido Chuo Bus (Sapporo–Monbetsu)",["sapporo","monbetsu"],250],
+ ["bus","Hokkaido regional bus (Asahikawa–Monbetsu)",["asahikawa","monbetsu"],190],
+ ["train","Osaka Metro Midosuji Line (Tennoji–Dobutsuen-mae–Namba)",["osaka_tennoji","osaka_shinsekai","osaka_namba"],22],
+ 
+];
+CORRIDORS.push(...AUDIT_CORRIDORS);
+
+// Route-data QA corrections: keep rail stations and ferry terminals as distinct graph nodes,
+// and replace misleading cross-line shortcuts with the proper regional interchange sequence.
+Object.assign(GPS,{
+ // Shin Nihonkai Ferry uses Tomakomai East Port, not the Taiheiyo/Silver/MOL West Port.
+ // Coordinate is an approximate port-area pin, not a surveyed berth coordinate.
+ tomakomai_east:["Tomakomai East Port Ferry Terminal (approx)",42.6099,141.8196],
+ tsuruga_station:["Tsuruga Station",35.6457,136.0554],
+ oarai_station:["Oarai Station",36.3136,140.5652],
+ fuji_station:["Fuji Station",35.1536,138.6510],
+ tatsuno_station:["Tatsuno Station",35.9844,137.9980],
+ misawa_station:["Misawa Station",40.6852,141.3684],
+ nahari_station:["Nahari Station",33.4269,134.0204],
+ tokyo_gotanda:["Gotanda Station",35.6264,139.7236]
+});
+const replaceCorridor=(oldName,newMode,newName,nodes)=>{
+ const i=CORRIDORS.findIndex(x=>x[1]===oldName);
+ if(i>=0)CORRIDORS[i]=[newMode,newName,nodes,CORRIDORS[i][3]];
+ else CORRIDORS.push([newMode,newName,nodes,55]);
+};
+replaceCorridor("JR Tohoku Main Line","train","JR Tohoku Main Line",["tokyo","omiya","utsu","koriyama","fukushima","sendai","furukawa","ichinoseki","kitakami","hanamaki","morioka"]);
+replaceCorridor("JR Tokaido Main Line","train","JR Tokaido Main Line",["tokyo","yokohama","atami","numazu","fuji","fuji_station","shizuoka","hamamatsu","toyohashi","nagoya","gifu","maibara","otsu","kyoto","osaka","kobe","himeji","okayama","kurashiki"]);
+replaceCorridor("JR Hokuriku Main Line / local","train","IR Ishikawa / Hapi-Line Fukui regional rail",["kanazawa","fukui","tsuruga_station"]);
+replaceCorridor("Hokuriku Shinkansen","shinkansen","Hokuriku Shinkansen",["tokyo","omiya","takasaki","karuizawa","ueda","nagano","joetsu","toyama","kanazawa","fukui","tsuruga_station"]);
+replaceCorridor("JR Chikuhi Line / Fukuoka Airport Line through-service","train","JR Chikuhi Line",["meinohama","karatsu"]);
+replaceCorridor("Fukuoka Subway Airport Line","train","Fukuoka Subway Airport Line",["fukuoka_airport","fukuoka","fukuoka_nakasu","fukuoka_tenjin","fukuoka_nishijin","meinohama"]);
+replaceCorridor("JR Sagano Line","train","JR Sagano Line",["kyoto","kyoto_nijo","kyoto_arashiyama"]);
+replaceCorridor("Tokyo JR Yamanote Line","train","Tokyo JR Yamanote Line",["tokyo","tokyo_shimbashi","tokyo_shinagawa","tokyo_gotanda","tokyo_meguro","tokyo_ebisu","tokyo_shibuya","shinjuku","tokyo_ikebukuro","tokyo_ueno","tokyo_akihabara","tokyo"]);
+replaceCorridor("Tokyo Metro Ginza / Asakusa access","train","Tokyo Metro Ginza Line",["tokyo_asakusa","tokyo_ueno","tokyo_shimbashi"]);
+replaceCorridor("Tokyo waterfront / Rinkai access","train","Yurikamome Line",["tokyo_shimbashi","tokyo_odaiba"]);
+replaceCorridor("JR Chitose Line","train","JR Chitose Line",["sapporo","minami_chitose","chitose","tomakomai_station"]);
+replaceCorridor("JR Soya Main Line","train","JR Soya Main Line",["asahikawa","nayoro","wakkanai2","wakkanai_sta"]);
+replaceCorridor("JR Sanin Main Line","train","JR Sanin Main Line",["kyoto","fukuchiyama","toyooka","tottori","yonago","matsue","izumo"]);
+replaceCorridor("JR Yosan Line","train","JR Yosan Line",["takamatsu","niihama","imabari","matsuyama","yawatahama_station","uwajima"]);
+replaceCorridor("JR Maizuru Line","train","JR Maizuru Line",["fukuchiyama","maizuru_station"]);
+replaceCorridor("JR Joban Line (Ueno–Mito)","train","JR Joban Line (Ueno–Mito)",["tokyo_ueno","mito"]);
+replaceCorridor("JR Kawagoe Line (Omiya–Kawagoe)","train","JR Kawagoe Line (Omiya–Kawagoe)",["omiya","kawagoe"]);
+replaceCorridor("Toyama Chihou Railway Tateyama Line","train","Toyama Chihou Railway Tateyama Line",["dentetsu_toyama","tateyama"]);
+replaceCorridor("JR Chuo Main Line West (Nagoya–Matsumoto)","train","JR Chuo Main Line West (Nagoya–Matsumoto)",["nagoya","nakatsugawa","nagiso","kiso","matsumoto"]);
+replaceCorridor("JR Maizuru Line","train","JR Maizuru Line",["fukuchiyama","maizuru_station"]);
+replaceCorridor("JR Nichinan Line","train","JR Nichinan Line",["miyazaki","nichinan","shibushi_station"]);
+replaceCorridor("JR Hachinohe Line","train","JR Hachinohe Line",["hachi","kuji"]);
+replaceCorridor("Aoimori Railway","train","Aoimori Railway",["hachi","misawa_station","noheji","aomori"]);
+replaceCorridor("JR Iida Line (Iida–Okaya)","train","JR Iida Line",["suwa","tatsuno_station","ina"]);
+replaceCorridor("JR Minobu Line (Kofu–Fuji)","train","JR Minobu Line",["kofu","minami","fuji_station"]);
+replaceCorridor("Tosa Kuroshio Railway Asa Line", "train", "Tosa Kuroshio Railway Gomen–Nahari Line",["kochi","nahari_station"]);
+replaceCorridor("JR Chuo Main Line","train","JR Chuo Main Line",["shinjuku","kofu","suwa","matsumoto"]);
+replaceCorridor("JR Senzan Line","train","JR Senzan Line",["sendai","yamadera","yamagata"]);
+replaceCorridor("JR Muroran / Hakodate Main Lines","train","JR Muroran / Hakodate Main Lines",["tomakomai_station","noboribetsu","toyako","hakodate"]);
+replaceCorridor("Tokyo Metro Hibiya / Namboku access","train","Tokyo Yamanote Line Meguro–Ebisu connector",["tokyo_meguro","tokyo_ebisu"]);
+replaceCorridor("Osaka Metro Midosuji Line","train","Osaka Metro Midosuji Line",["osaka_umeda","osaka_namba","osaka_shinsekai","osaka_tennoji"]);
+replaceCorridor("Kyoto municipal / JR local access","train","Kyoto JR Nara Line connector",["kyoto","kyoto_tofukuji"]);
+// Shin Nihonkai's Sea-of-Japan Hokkaido routes use Tomakomai East Port.
+for(const r of LOCAL){
+ if(r[2]==="Ferry" && r[1]==="tomakomai" && ["niigata_port","akita_port","tsuruga"].includes(r[0])){
+  r[1]="tomakomai_east";
+  if(r[0]==="niigata_port")r[6]="Shin Nihonkai Ferry (via Akita)";
+ }
+}
+// Separate Kyoto's different urban operators instead of treating them as one fictitious line.
+CORRIDORS.push(
+ ["train","Kyoto Municipal Subway Karasuma Line",["kyoto","kyoto_karasuma"],35],
+ ["train","Keihan Main Line (Kyoto segment)",["kyoto_tofukuji","kyoto_gion"],35],
+ ["train","Hankyu Kyoto Line (Kyoto segment)",["kyoto_saiin","kyoto_karasuma"],35],
+ ["train","Tokyu Ikegami Line",["tokyo_ikegami","tokyo_gotanda"],42],
+ ["train","JR Chikuhi Line",["meinohama","karatsu"],55],
+ ["train","JR Iida Line",["suwa","tatsuno_station","ina"],50],
+ ["train","JR Minobu Line",["kofu","minami","fuji_station"],50],
+ ["train","JR Hokuriku Main Line (Tsuruga–Maibara)",["tsuruga_station","maibara"],55],
+ ["train","Kashima Rinkai Railway Oarai-Kashima Line",["mito","oarai_station"],45],
+ ["bus","Yamagata Zao local bus",["yamagata","zao"],45],
+ ["bus","Nahari–Muroto regional bus",["nahari_station","muroto"],42]
+);
+// Ferry sailings must connect terminal nodes, never a city rail station.
+for(const r of LOCAL)if(/ferry/i.test(r[2])&&r[0]==="kagoshima")r[0]="kagoshima_port";
+for(const c of CORRIDORS)if(c[0]==="ferry")c[2]=c[2].map(id=>id==="kagoshima"?"kagoshima_port":id);
+
+// A few route segments are service bundles; separate the train, station walk and ferry legs.
+LOCAL.push(["miyajimaguchi_port","miyajima_island_port","Ferry",10,200,1,"JR West / Matsudai Miyajima Ferry"]);
+
+const CITIES={};for(const [id,[name,lat,lng]] of Object.entries(GPS))CITIES[id]={id,name,lat,lng,jbl:!!N[id]};
+const legacyNames={};Object.entries(N).forEach(([id,v])=>legacyNames[id]=v[0]);
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const themeStorageKey='jbl-atlas-theme';function initialTheme(){try{const saved=localStorage.getItem(themeStorageKey);if(saved==='dark'||saved==='light')return saved}catch{}return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}function applyTheme(theme,{persist=true,refreshMap=true}={}){document.documentElement.setAttribute('data-theme',theme);const b=$('themeToggle');if(b)b.textContent='Theme: '+(theme==='dark'?'Dark':'Light');if(persist){try{localStorage.setItem(themeStorageKey,theme)}catch{}}if(refreshMap&&typeof map!=='undefined'&&map){showMapBackground(mapBaseIndex);gridCoords()}}function toggleTheme(){applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')}
+const distance=(a,b)=>{const A=CITIES[a],B=CITIES[b];if(!A||!B)return 0;const r=Math.PI/180,dlat=(B.lat-A.lat)*r,dlng=(B.lng-A.lng)*r,q=Math.sin(dlat/2)**2+Math.cos(A.lat*r)*Math.cos(B.lat*r)*Math.sin(dlng/2)**2;return 6371*2*Math.atan2(Math.sqrt(q),Math.sqrt(1-q))};
+const graph={},edges=[],seen=new Set();
+// Conservative fallback estimator: every bus/ferry edge must carry both a fare and duration.
+// These values are planning estimates only; operator-confirmed values are stored separately in `verified`.
+function estimateBusFerry(a,b,mode,name=''){
+ const km=distance(a,b),label=String(name).toLowerCase();
+ if(mode==='bus'){
+  const access=/access|port|terminal|airport|taxi|city bus|local bus|transfer/.test(label);
+  const highway=/highway|express|intercity|chuo bus/.test(label);
+  const roadKm=km*(highway?1.28:access?1.18:1.35);
+  const speed=highway?52:access?24:36;
+  const base=access?180:highway?350:220;
+  const rate=access?18:highway?22:24;
+  return {min:Math.max(6,Math.round(8+roadKm/speed*60)),yen:Math.max(200,Math.round((base+roadKm*rate)/50)*50)};
+ }
+ const fast=/high[- ]?speed|jetfoil|hydrofoil/.test(label),seaKm=km*1.15;
+ const speed=fast?42:27,base=fast?900:600,rate=fast?27:19;
+ return {min:Math.max(10,Math.round(12+seaKm/speed*60)),yen:Math.max(500,Math.round((base+seaKm*rate)/100)*100)};
+}
+function addEdge(a,b,mode,name,min,yen,source='estimated',direction='both'){
+ if(!CITIES[a]||!CITIES[b]||a===b)return;
+ const key=[a,b].sort().join('|')+'|'+mode+'|'+name;if(seen.has(key))return;seen.add(key);
+ if(mode==='bus'||mode==='ferry'){
+  const fallback=estimateBusFerry(a,b,mode,name);
+  if(!Number.isFinite(Number(min))||Number(min)<=0)min=fallback.min;
+  if(!Number.isFinite(Number(yen))||Number(yen)<=0)yen=fallback.yen;
+  if(source==='estimated')source='automatic distance-based estimate';
+ }
+ const e={id:edges.length,a,b,mode,name,min:Math.max(4,Math.round(Number(min)||4)),yen:Math.max(0,Math.round(Number(yen)||0)),source,direction};
+ edges.push(e);(graph[a]??=[]).push(e);(graph[b]??=[]).push(e);
+}
+// Transport data inherited from the uploaded prototype; fares/times are not real-time.
+E.forEach(([a,b])=>{const km=distance(a,b);addEdge(a,b,'jbl','JBL eligible route (check specific boarding stops)',km/65*60*1.22+25,0,'original JBL network')});
+LOCAL.forEach(r=>{const [a,b,mode,min,yen,verified,line]=r;let cat=/ferry/i.test(mode)?'ferry':/shinkansen/i.test(mode)?'shinkansen':/\bbus\b/i.test(mode)?'bus':'train';addEdge(a,b,cat,line||mode,min,yen,'prototype '+(verified?'listed fare':'estimated fare'))});
+// Operator cross-checks dated 20 Nov 2026. Others remain explicitly estimates.
+const CHECKED_LOCAL={
+ 'takayama|shirakawa|bus':{min:50,yen:2800,url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',note:'valid through 30 Nov 2026',laterYen:2900,laterFrom:'2026-12-01'},
+ 'shirakawa|toyama|bus':{min:75,yen:2400,url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',note:'published adult fare; duration indicative'},
+ 'takayama|toyama|bus':{min:135,yen:3800,url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',note:'fare through 30 Nov 2026; duration indicative',laterYen:3900,laterFrom:'2026-12-01'},
+ 'sapporo|chitose|train':{min:37,yen:1230,url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',note:'Rapid Airport non-reserved; 37 min fastest regular rapid'},
+ 'sapporo|otaru|train':{min:32,yen:800,url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',note:'Rapid Airport/non-reserved fare; duration representative'},
+ 'osaka|nara|train':{min:37,yen:680,url:'https://eki.kintetsu.co.jp/english/N3?USR=PC&date=20261007&ep=1&pn=3&rp=2&sf=5213-Osaka-Namba+%5BA01%5D&sr=0&st=5212-Kintetsu-Nara+%5BA28%5D&time=0900&tp=0',note:'Osaka-Namba to Kintetsu-Nara rapid express; 37 min example'},
+ 'kagoshima_port|sakurajima|ferry':{min:15,yen:250,url:'https://www.kagoshima-yokanavi.jp/en/feature/to-sakurajima_en',note:'Kagoshima Port ferry terminal to Sakurajima; does not include downtown transfer'}
+};
+function checkKey(a,b,mode){return [a,b].sort().join('|')+'|'+mode}
+for(const e of edges){if(e.source.startsWith('prototype')){const q=CHECKED_LOCAL[checkKey(e.a,e.b,e.mode)];if(q){e.min=q.min;e.yen=q.yen;e.source='operator-checked 2026-11-20';e.verified={...q};}}}
+// Corridor-derived additions are explicitly ESTIMATES, not claimed scheduled direct services.
+CORRIDORS.forEach(([mode,name,nodes,speed])=>{for(let i=1;i<nodes.length;i++){
+ let a=nodes[i-1],b=nodes[i],km=distance(a,b),factor=mode==='shinkansen'?1.14:mode==='train'?1.32:mode==='bus'?1.5:1.2;
+ // Three audited Hokkaido bus rows store their duration (minutes) in the final field,
+ // not an average speed. Treat values >= 100 on bus corridors as explicit minute estimates.
+ const explicitBusDuration=mode==='bus'&&Number(speed)>=100;
+ let min=explicitBusDuration?Number(speed):km*factor/speed*60+(mode==='shinkansen'?8:mode==='train'?10:15);
+ let rate=mode==='shinkansen'?28:mode==='train'?15:mode==='bus'?22:mode==='ferry'?18:15;
+ let yen=Math.max(mode==='shinkansen'?900:mode==='ferry'?500:210,km*rate*factor);
+ if(mode==='bus')yen=Math.max(200,Math.round(yen/50)*50);
+ if(mode==='ferry')yen=Math.max(500,Math.round(yen/100)*100);
+ addEdge(a,b,mode,name,min,yen,explicitBusDuration?'indicative regional bus duration estimate':'new indicative connection');
+}});
+// Station/port and station/station interchanges are explicit graph edges, never implicit proximity shortcuts.
+const TRANSFERS=[
+ ['wakkanai_sta','wakkanai','walk','Walk: Wakkanai Station → Ferry Terminal',15,0,'nearby station/port transfer; Wakkanai City access guide'],
+ ['usuki_station','usuki','walk','Walk: Usuki Station → Ferry Port',5,0,'nearby station/port transfer; indicative'],
+ ['tomakomai_station','tomakomai','bus','Donan Bus: Tomakomai Station → West Port Ferry Terminal',17,280,'operator-published access fare/time; timetable may change'],
+ ['yawatahama_station','yawatahama','bus','Local bus / taxi transfer: Yawatahama Station → Port',10,250,'estimated transfer; port operator/city access information'],
+ ['beppu','oita','bus','Kamenoi Bus: Beppu Station → Beppu Ferry Terminal',15,250,'estimated local transfer; operator access guidance'],
+ ['aomori','shin_aomori','train','JR Ou Main Line: Aomori ↔ Shin-Aomori',6,190,'indicative short rail interchange'],
+ ['shin_hakodate_hokuto','hakodate','train','Hakodate Liner',18,440,'indicative rail connection']
+];
+TRANSFERS.forEach(([a,b,mode,name,min,yen,source])=>addEdge(a,b,mode,name,min,yen,source));
+// Intercity station-to-terminal access; these are distinct from the ferry sailing itself.
+const EXTRA_TRANSFERS=[
+ ["aomori","aomori_port","walk","Walk: Aomori Station → Aomori Ferry Terminal",16,0,"approximate pedestrian interchange"],
+ ["hakodate","hakodate_port","bus","Local bus: Hakodate Station → Ferry Terminal",20,300,"indicative city-bus access"],
+ ["niigata","niigata_port","bus","Local bus: Niigata Station → East Port Ferry Terminal",25,300,"indicative port access"],
+ ["otaru","otaru_port","walk","Walk: Otaru Station → Ferry Terminal",18,0,"approximate pedestrian interchange"],
+ ["akita","akita_port","bus","Local bus: Akita Station → Port",25,400,"indicative port access"],
+ ["sendai","sendai_port","bus","Local bus: Sendai Station → Ferry Terminal",35,500,"indicative port access"],
+ ["nagoya","nagoya_port","bus","Port access bus: Nagoya Station → Ferry Terminal",40,600,"indicative port access"],
+ ["osaka_osakako","osaka_port","walk","Walk: Osakako Station → Osaka Nanko Ferry Terminal",10,0,"short terminal interchange"],
+ ["kobe","kobe_port","bus","Port access: Sannomiya → Rokko Island Ferry Terminal",30,300,"indicative port access"],
+ ["tokyo_odaiba","tokyo_port","bus","Port access: Tokyo Teleport → Tokyo Ferry Terminal",15,220,"indicative port access"],
+ ["tokushima","tokushima_port","bus","Local bus: Tokushima Station → Ferry Terminal",15,250,"indicative port access"],
+ ["wakayama","wakayama_port","bus","Local bus: Wakayama Station → Ferry Terminal",20,250,"indicative port access"],
+ ["hiroshima","hiroshima_port","bus","Local bus: Hiroshima Station → Ujina Port",30,240,"indicative port access"],
+ ["matsuyama","matsuyama_port","bus","Local bus: Matsuyama Station → Ferry Terminal",20,250,"indicative port access"],
+ ["kagoshima","kagoshima_port","bus","City bus / tram: Kagoshima-Chuo → Ferry Terminal",15,200,"indicative port access"],
+ ["miyazaki","miyazaki_port","bus","Local bus: Miyazaki Station → Ferry Terminal",20,300,"indicative port access"],
+ ["kokura","shinmoji_port","bus","Shinmoji ferry access bus from Kokura",40,720,"indicative operator/terminal access"],
+ ["hachi","hachi_port","bus","Local bus: Hachinohe Station → Ferry Terminal",20,300,"indicative port access"],
+ ["kumamoto","kumamoto_port","bus","Local bus: Kumamoto Station → Kumamoto Port",30,600,"indicative port access"],
+ ["takamatsu","takamatsu_port","walk","Walk: Takamatsu Station → Ferry Terminal",10,0,"short terminal interchange"],
+ ["shibushi_station","shibushi","bus","Local bus / taxi: Shibushi Station → Ferry Port",12,250,"indicative station-to-port access"],
+ ["maizuru_station","maizuru","bus","Local bus: Nishi-Maizuru Station → Maizuru Port",18,300,"indicative port access"],
+ ["shimabara_station","shimabara","walk","Walk: Shimabara Station → Shimabara Port",14,0,"approximate pedestrian interchange"],
+ ["dentetsu_toyama","toyama","walk","Walk: Dentetsu-Toyama → JR Toyama Station",5,0,"adjacent railway-station interchange"],
+ ["miyajima","miyajimaguchi_port","walk","Walk: Miyajimaguchi Station → Ferry Terminal",3,0,"short station-to-terminal interchange"]
+];
+EXTRA_TRANSFERS.push(
+ ["oarai_station","oarai","walk","Walk: Oarai Station → Oarai Ferry Terminal",12,0,"approximate station-to-port pedestrian transfer"],
+ ["tsuruga_station","tsuruga","bus","Local bus: Tsuruga Station → Ferry Port",15,250,"indicative station-to-port transfer"],
+ ["misawa_station","misawa","bus","Airport bus: Misawa Station → Misawa Airport",10,300,"indicative airport access transfer"]
+);
+EXTRA_TRANSFERS.forEach(([a,b,mode,name,min,yen,source])=>addEdge(a,b,mode,name,min,yen,source));
+// Kyusho Ferry links Shimabara and Kumamoto ports; route access is a separate local-bus leg.
+addEdge("kumamoto_port","shimabara","ferry","Kyusho Ferry (Kumamoto–Shimabara)",60,1180,"published route; fare needs operator confirmation");
+// Keep the Miyajima operators separate: their basic passenger fares differ.
+const miyajimaCombined=edges.find(e=>e.id===142);if(miyajimaCombined)miyajimaCombined.name='Matsudai Kisen Miyajima Ferry';
+addEdge('miyajimaguchi_port','miyajima_island_port','ferry','JR West Miyajima Ferry',10,180,'published adult one-way fare; duration not yet verified');
+
+// Catch any other genuinely adjacent station ↔ port pairs (within 250 m) without
+// accidentally joining unrelated metro stations across a city.
+const stationPortStops=Object.values(CITIES);
+for(let i=0;i<stationPortStops.length;i++)for(let j=i+1;j<stationPortStops.length;j++){
+ const a=stationPortStops[i],b=stationPortStops[j],an=a.name.toLowerCase(),bn=b.name.toLowerCase();
+ const stationPort=(/station/.test(an)&&/(port|ferry terminal)/.test(bn))||(/station/.test(bn)&&/(port|ferry terminal)/.test(an));
+ if(stationPort&&distance(a.id,b.id)<=.25&&!edges.some(e=>e.mode==='walk'&&((e.a===a.id&&e.b===b.id)||(e.a===b.id&&e.b===a.id))))addEdge(a.id,b.id,'walk',`Walk transfer: ${a.name} ↔ ${b.name}`,Math.max(3,Math.round(distance(a.id,b.id)/.8*12)),0,'automatic close station/port interchange');
+}
+
+
+// Official Shin Nihonkai Ferry access shuttle: Minami-Chitose Station ↔ Tomakomai East Port.
+// Runs on ferry operating days only; use requires advance application by the previous day.
+addEdge("minami_chitose","tomakomai_east","bus","Donan Bus: Minami-Chitose Station ↔ Tomakomai East Port",45,1500,"operator-published ferry access shuttle");
+const eastPortShuttleId=edges[edges.length-1].id;
+
+// Some ferry services publish different sailing durations by direction. Keep both directions
+// as separate graph edges so a northbound timetable isn't misrepresented as a southbound time.
+const reverseServiceIds={};
+const makeDirectionalFerry=(id,reverseName,reverseMinutes)=>{
+ const e=edges[id];if(!e)return null;
+ e.direction='forward';
+ addEdge(e.a,e.b,e.mode,reverseName,reverseMinutes,e.yen,e.source,'reverse');
+ reverseServiceIds[id]=edges[edges.length-1].id;
+ return reverseServiceIds[id];
+};
+makeDirectionalFerry(108,"Taiheiyo Ferry (Tomakomai West Port → Sendai)",900);
+makeDirectionalFerry(110,"Taiheiyo Ferry (Tomakomai West Port → Nagoya via Sendai)",2370);
+makeDirectionalFerry(112,"Shin Nihonkai Ferry (Tomakomai East Port → Niigata via Akita)",1200);
+makeDirectionalFerry(113,"Shin Nihonkai Ferry (Tomakomai East Port → Akita)",725);
+makeDirectionalFerry(114,"Shin Nihonkai Ferry (Tomakomai East Port → Tsuruga)",1260);
+makeDirectionalFerry(116,"Shin Nihonkai Ferry (Otaru → Maizuru)",1305);
+
+// Additional JR Hokkaido through-services verified against the operator's current
+// standard fare table and published route access maps. Approximate travel times are
+// the operator's published route guide values, not a promise for every departure.
+const HOKKAIDO_EXPRESS_IDS={};
+function addHokkaidoExpress(key,a,b,name,minutes,yen){
+ addEdge(a,b,'train',name,minutes,yen,'JR Hokkaido published limited-express service');
+ HOKKAIDO_EXPRESS_IDS[key]=edges[edges.length-1].id;
+}
+addHokkaidoExpress('sapporo_wakkanai','sapporo','wakkanai_sta','JR Ltd. Exp. Soya (through service to Wakkanai Station)',310,14420);
+addHokkaidoExpress('asahikawa_wakkanai','asahikawa','wakkanai_sta','JR Ltd. Exp. Sarobetsu (through service to Wakkanai Station)',225,9220);
+addHokkaidoExpress('sapporo_kushiro','sapporo','kushiro','JR Ltd. Exp. Ozora (through service)',250,10320);
+addHokkaidoExpress('sapporo_obihiro','sapporo','obihiro','JR Ltd. Exp. Tokachi (through service)',160,8120);
+addHokkaidoExpress('sapporo_abashiri','sapporo','abashiri','JR Ltd. Exp. Okhotsk (through service)',325,10870);
+addHokkaidoExpress('sapporo_noboribetsu','sapporo','noboribetsu','JR Ltd. Exp. Suzuran / Hokuto',105,4890);
+// The published Asahikawa–Furano fare is a through-fare on the Furano Line.
+// The planner may use this direct service, but its duration deliberately remains unverified.
+addEdge('asahikawa','furano','train','JR Furano Line (through local service)',75,1380,'JR Hokkaido published fare; duration not verified');
+
+// Operator-published data only. A field is displayed as verified only when its source supports it.
+// Prices are adult, one-way fares unless the note says otherwise. Periods use itinerary-local dates.
+const OPERATOR_DATA={
+ 61:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],duration:[{from:'2026-01-01',to:'2026-11-30',value:50,note:'Published sample trip: Takayama 07:20 → Shirakawago 08:10. The currently published 50-minute sample timetable ends on Nov 30, 2026; a new southbound duration is not yet verified.'}],note:'Nōhi Bus adult one-way fare; the fare changes Dec 1, 2026. The published 50-minute sample is not carried forward beyond Nov 30 without a matching timetable.'},
+ 63:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:3800},{from:'2026-12-01',to:'2027-03-31',value:3900}],note:'Nōhi Bus published adult one-way fare; route duration varies by service.'},
+ 64:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2027-03-31',value:2400}],note:'Nōhi Bus published adult one-way fare; timetable duration not verified for this stop pair.'},
+ 66:{url:'https://visit-nagano.alpico.co.jp/timetable/hakuba-nagano-green',fare:[{from:'2026-04-01',to:'2026-12-11',value:2900},{from:'2026-12-12',to:'2027-03-31',value:3500}],duration:[{from:'2026-04-01',to:'2026-12-11',value:62,note:'Published green-season timetable sample: Nagano 08:20 → Hakuba Station 09:22'}],note:'Alpico adult one-way fare to Hakuba Station. Winter timetable and duration differ; the displayed 62-minute trip applies only to green season.'},
+ 68:{url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=8&o=1&ope=det&t=170',fare:[{from:'2026-07-01',to:'2027-03-31',value:2500}],duration:[{from:'2026-07-01',to:'2026-11-30',value:125,note:'Published summer duration: about 2h05'},{from:'2026-12-01',to:'2027-03-31',value:145,note:'Published winter duration: about 2h25'}],note:'Hokkaido Chuo Bus / JR Hokkaido Bus / Dohoku Bus; timetable and operator may vary.'},
+ 73:{url:'https://nishitetsu.jp/bus/highwaybus/rosen/hinokuni/',fare:[{from:'2026-01-01',to:'2027-03-31',value:2500}],note:'Nishitetsu Hinokuni-gō published adult one-way fare for Fukuoka (Hakata/Tenjin) ↔ Kumamoto Sakuramachi / Kumamoto Station. Journey duration not verified here.'},
+ 75:{url:'https://www.oitakotsu.co.jp/bus/highway/fukuoka/',fare:[{from:'2026-09-01',to:'2027-03-31',value:3500}],duration:[{from:'2026-09-01',to:'2027-03-31',value:149,note:'Published fastest/standard Super Nonstop journey: 2h29; traffic can delay service'}],note:'Toyonokuni-gō, Fukuoka Tenjin ↔ Oita Chuo-dori; standard adult one-way fare. Web discounts are excluded.'},
+ 94:{url:'https://www.kagoshima-yokanavi.jp/en/feature/to-sakurajima_en',fare:[{from:'2026-01-01',to:'2027-03-31',value:250}],note:'Kagoshima City ferry adult passenger fare; crossing duration is not stated as a fixed official time here.'},
+ 100:{url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=24&o=1&ope=pnt&t=21',fare:[{from:'2026-07-01',to:'2027-03-31',value:680}],duration:[{from:'2026-07-01',to:'2027-03-31',value:66,note:'Published weekday timetable sample: Sapporo Station 06:55 → Otaru Station 08:01'}],note:'Hokkaido Chuo Bus; adult one-way fare. Published timetable includes multiple services.'},
+ 117:{url:'https://heartlandferry.jp/english/',fare:[{from:'2026-01-01',to:'2026-12-31',value:2990}],duration:[{from:'2026-11-01',to:'2026-12-31',value:100,note:'Published Nov–Dec 2026 sailing: 06:55 → 08:35 (100 minutes)'}],note:'Heartland Ferry adult one-way Economy Class; sailing times vary seasonally.'},
+ 118:{url:'https://heartlandferry.jp/english/',fare:[{from:'2026-01-01',to:'2026-12-31',value:3290}],duration:[{from:'2026-11-01',to:'2026-12-31',value:115,note:'Published Nov–Dec 2026 sailing: 06:35 → 08:30 (115 minutes)'}],note:'Heartland Ferry adult one-way Economy Class; sailing times vary seasonally.'},
+ 119:{url:'https://heartlandferry.jp/english/',fare:[{from:'2026-01-01',to:'2026-12-31',value:1140}],duration:[{from:'2026-11-01',to:'2026-12-31',value:45,note:'Published Nov–Dec 2026 sailing: 16:00 → 16:45 (45 minutes)'}],note:'Heartland Ferry adult one-way Economy Class; sailing times vary seasonally.'},
+ 126:{url:'https://ferry.co.jp/en/sea_route/kobe-takamatsu/',fare:[{from:'2026-10-01',to:'2026-12-31',value:2690},{from:'2027-01-01',to:'2027-03-31',value:2590}],note:'Jumbo Ferry adult foot passenger base fare plus published fuel surcharge. Extra high-season and midnight surcharges may apply; sailing duration varies by departure.'},
+ 127:{url:'https://www.setonaikaikisen.co.jp/language/en/jet/',fare:[{from:'2026-09-01',to:'2027-03-31',value:9000}],duration:[{from:'2026-09-01',to:'2027-03-31',value:70,note:'Operator advertises the fastest crossing as about 70 minutes'}],note:'Setonaikai Kisen Super Jet adult one-way fare; fastest sailing duration, not every departure.'},
+ 128:{url:'https://www.setonaikaikisen.co.jp/language/en/post/5555',fare:[{from:'2026-09-01',to:'2027-03-31',value:6000}],note:'Setonaikai Kisen regular cruise-ferry adult one-way fare; fixed journey duration not confirmed from the cited fare page.'},
+ 130:{url:'https://www.uwajimaunyu.co.jp/english/',fare:[{from:'2026-10-01',to:'2026-12-31',value:5300},{from:'2027-01-01',to:'2027-03-31',value:5100}],duration:[{from:'2026-10-01',to:'2027-03-31',value:170,note:'Published Yawatahama → Beppu sailings are about 2h50'}],note:'Uwajima Unyu Ferry adult second-class passenger fare; fares change by published period.'},
+ 131:{url:'https://www.uwajimaunyu.co.jp/english/',fare:[{from:'2026-10-01',to:'2026-12-31',value:4200},{from:'2027-01-01',to:'2027-03-31',value:4000}],duration:[{from:'2026-10-01',to:'2027-03-31',value:145,note:'Published Yawatahama → Usuki sailings are about 2h25'}],note:'Uwajima Unyu Ferry adult second-class passenger fare; fares change by published period.'},
+ 132:{url:'https://www.otf.jp/english-page/',fare:[{from:'2026-01-01',to:'2027-03-31',value:22330}],duration:[{from:'2026-01-01',to:'2027-03-31',value:2075,note:'Published Tokyo → Kitakyushu standard timetable; schedule varies by weekday/holiday'}],note:'Ocean Tokyu Ferry standard adult passenger fare (Tokyo–Kitakyushu); cabin upgrades and special periods cost extra.'},
+ 133:{url:'https://www.otf.jp/english-page/',fare:[{from:'2026-01-01',to:'2027-03-31',value:15400}],duration:[{from:'2026-01-01',to:'2027-03-31',value:1100,note:'Published Tokyo → Tokushima standard timetable; 18h20'}],note:'Ocean Tokyu Ferry standard adult passenger fare; cabin upgrades and special periods cost extra.'},
+ 134:{url:'https://www.otf.jp/english-page/',fare:[{from:'2026-01-01',to:'2027-03-31',value:11770}],duration:[{from:'2026-01-01',to:'2027-03-31',value:915,note:'Published Tokushima → Kitakyushu standard timetable; Friday sailing may take longer'}],note:'Ocean Tokyu Ferry standard adult passenger fare; cabin upgrades and special periods cost extra.'},
+ 137:{url:'https://www.chuo-bus.co.jp/highway/index.cgi?n=20&o=1&ope=pnt',fare:[{from:'2026-07-01',to:'2027-03-31',value:1580}],duration:[{from:'2026-07-01',to:'2027-03-31',value:101,note:'Published example: Sapporo 08:00 → Tomakomai Station 09:41'}],note:'Hokkaido Chuo Bus adult one-way fare; example timetable duration.'},
+ 142:{url:'https://miyajima-matsudai.co.jp/en/price.html',fare:[{from:'2026-01-01',to:'2027-03-31',value:200}],note:'Matsudai Kisen adult one-way passenger fare. A separate ¥100 Miyajima Visitor Tax is charged when entering the island; this is not included in the ferry fare.'},
+ 329:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus adult one-way Takayama–Shirakawago fare; timetable duration is not verified for this corridor label.'},
+ 330:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus adult one-way Shirakawago–Kanazawa fare; route time depends on the actual service.'},
+ 334:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus adult one-way Takayama–Shirakawago fare; timetable duration is not verified for this corridor label.'},
+ 335:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus adult one-way Shirakawago–Kanazawa fare; route time depends on the actual service.'},
+ 338:{url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2027-03-31',value:2400}],note:'Nōhi Bus published adult one-way fare for Shirakawago–Toyama. This edge is Toyama–Shirakawago in reverse.'},
+ 470:{url:'https://nakasendo.jp/on-site/',fare:[{from:'2026-01-01',to:'2027-03-31',value:800}],note:'Published visitor transport fare Nakatsugawa–Magome; journey duration not officially confirmed in this source.'},
+ 471:{url:'https://nakasendo.jp/on-site/',fare:[{from:'2026-01-01',to:'2027-03-31',value:600}],note:'Published visitor transport fare Magome–Tsumago; journey duration not officially confirmed in this source.'},
+ 472:{url:'https://nakasendo.jp/on-site/',fare:[{from:'2026-01-01',to:'2027-03-31',value:300}],note:'Published visitor transport fare Tsumago–Nagiso Station; journey duration not officially confirmed in this source.'},
+ 477:{url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=13&o=1&ope=pnt&t=194',fare:[{from:'2026-07-01',to:'2027-03-31',value:2910}],duration:[{from:'2026-07-01',to:'2027-03-31',value:182,note:'Published sample: Sapporo Station 11:00 → Rumoi Terminal 14:02'}],note:'Hokkaido Chuo Bus adult one-way fare; sample scheduled trip.'},
+ 478:{url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=31&o=1&ope=pnt&t=70',fare:[{from:'2026-07-01',to:'2027-03-31',value:5600}],duration:[{from:'2026-07-01',to:'2027-03-31',value:260,note:'Published sample: Sapporo Station 08:50 → Monbetsu Terminal 13:10'}],note:'Hokkaido Chuo Bus adult one-way fare; sample scheduled trip.'},
+ 493:{url:'https://travel.yamagatakotsu.jp/en/timetable/routebus-yamagata-zaoline.html',fare:[{from:'2026-01-01',to:'2027-03-31',value:1200}],duration:[{from:'2026-01-01',to:'2027-03-31',value:37,note:'Published timetable sample: Yamagata Station 08:40 → Zao Onsen 09:17'}],note:'Yamagata Kotsu adult one-way fare; no reservation required.'},
+ 497:{url:'https://www.chuo-bus.co.jp/highway/index.cgi?n=20&o=1&ope=pnt',fare:[{from:'2026-07-01',to:'2027-03-31',value:280}],note:'Published access fare from Tomakomai Station to the West Port ferry terminal; duration not independently confirmed.'}
+};
+// JR Hokkaido through-services added in the continued verification pass.
+// Adult one-way fare from the current operator fare table; time is the operator's
+// published approximate route-guide duration and actual trains vary by departure.
+const jrHokkaidoFareUrl='https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html';
+const jrHokkaidoAccessUrl='https://www.jrhokkaido.co.jp/global/pdf/e-AccessMap.pdf';
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_wakkanai]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:14420}],duration:[{from:'2026-11-24',value:310,note:'JR Hokkaido route guide: approximately 5h10, Limited Express Soya. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare; Limited Express Soya, all seats reserved. Fare and route duration checked against the current operator fare table and access map.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.asahikawa_wakkanai]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:9220}],duration:[{from:'2026-11-24',value:225,note:'JR Hokkaido route guide: approximately 3h45, Limited Express Sarobetsu. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare; Limited Express Sarobetsu, all seats reserved. Fare and route duration checked against the current operator fare table and access map.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_kushiro]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:10320}],duration:[{from:'2026-11-24',value:250,note:'JR Hokkaido route guide: approximately 4h10, Limited Express Ozora. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare; Limited Express Ozora, all seats reserved. Fare and route duration checked against the current operator fare table and access map.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_obihiro]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:8120}],duration:[{from:'2026-11-24',value:160,note:'JR Hokkaido route guide: approximately 2h40, Limited Express Tokachi. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare; Limited Express Tokachi, all seats reserved. Fare and route duration checked against the current operator fare table and access map.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_abashiri]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:10870}],duration:[{from:'2026-11-24',value:325,note:'JR Hokkaido route guide: approximately 5h25, Limited Express Okhotsk. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare; Limited Express Okhotsk, all seats reserved. Fare and route duration checked against the current operator fare table and access map.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_noboribetsu]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:4890}],duration:[{from:'2026-11-24',value:105,note:'JR Hokkaido Central Hokkaido access guide: approximately 1h45 on Limited Express Suzuran. Actual departure times vary.'}],note:'JR Hokkaido adult one-way standard fare to Noboribetsu; Limited Express Suzuran/Hokuto, all seats reserved. Fare and approximate duration checked against JR Hokkaido publications.'};
+OPERATOR_DATA[235]={url:jrHokkaidoFareUrl,fare:[{from:'2026-11-24',value:680}],note:'JR Hokkaido adult one-way non-reserved local-train fare Asahikawa–Biei. The operator price list publishes the fare; an exact journey duration is not recorded here.'};
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_wakkanai].duration[0].url=jrHokkaidoAccessUrl;
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.asahikawa_wakkanai].duration[0].url=jrHokkaidoAccessUrl;
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_kushiro].duration[0].url=jrHokkaidoAccessUrl;
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_obihiro].duration[0].url=jrHokkaidoAccessUrl;
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_abashiri].duration[0].url=jrHokkaidoAccessUrl;
+OPERATOR_DATA[HOKKAIDO_EXPRESS_IDS.sapporo_noboribetsu].duration[0].url=jrHokkaidoAccessUrl;
+
+// Additional operator-source checks from the November 24, 2026 verification pass.
+// Fare records are adult one-way fares. Where operators publish seasonal or online ranges,
+// value is the lowest published standard passenger fare; the display/note flags higher dates or availability.
+OPERATOR_DATA[48]={url:'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf',fare:[{from:'2026-03-14',value:253,display:'¥253 (IC fare)'}],note:'JR East adult ordinary IC fare Tokyo–Shinjuku; paper ticket ¥260. Effective March 14, 2026.'};
+OPERATOR_DATA[49]={url:'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf',fare:[{from:'2026-03-14',value:1595,display:'¥1,595 (IC fare)'}],note:'JR East adult ordinary IC fare Tokyo–Odawara; paper ticket ¥1,600. Effective March 14, 2026.'};
+OPERATOR_DATA[50]={url:'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf',fare:[{from:'2026-03-14',value:2090}],note:'JR East revised ordinary base fare Tokyo–Utsunomiya (paper ticket). This is the base-fare component, not a Shinkansen limited-express add-on; IC fare differs.'};
+OPERATOR_DATA[57]={url:'https://www.chugoku-jrbus.co.jp/express/detail/0009/',duration:[{from:'2026-01-01',value:202,note:'Published schedule sample: Hiroshima Station 07:00 → Izumoshi Station 10:22 (Mikoto 101); other departures vary.'}],note:'JR Bus Chugoku Mikoto. Official page publishes current departure/arrival times; its fare image uses a seasonal S/A/B calendar and the current calendar validity was not established in this pass, so no fare is displayed as verified.'};
+OPERATOR_DATA[62]={url:'https://visit-nagano.alpico.co.jp/timetable/takayama-matsumoto-winter',fare:[{from:'2026-11-16',to:'2027-03-31',value:4400}],note:'Alpico adult one-way Matsumoto Bus Terminal–Takayama Bus Center fare for 2026 winter season. Current winter page lists ¥4,400; timetable is marked preparing, so duration remains unverified.'};
+OPERATOR_DATA[63]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:3800},{from:'2026-12-01',to:'2027-03-31',value:3900}],duration:[{from:'2026-01-01',to:'2026-11-30',value:140,note:'Published sample timetable: Takayama Bus Terminal 08:10 → Toyama Station 10:30.'}],note:'Nōhi Bus adult one-way Takayama–Toyama fare. Published 140-minute schedule sample is valid through Nov 30, 2026; future timetable may differ.'};
+OPERATOR_DATA[67]={url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',fare:[{from:'2026-01-01',value:1230}],duration:[{from:'2026-01-01',value:37,note:'JR Hokkaido published approximate travel time from Sapporo to New Chitose Airport: 37 minutes.'}],note:'JR Hokkaido Rapid Airport adult one-way fare, non-reserved seat. Reserved seat is ¥2,230.'};
+OPERATOR_DATA[69]={url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=2&o=1&ope=det&t=87',fare:[{from:'2026-07-01',value:2910,display:'From ¥2,910 online (dynamic range to ¥4,930); phone fare ¥4,930'}],duration:[{from:'2026-07-01',value:230,note:'Published timetable sample: Sapporo Station 07:00 → Obihiro Station 10:50.'}],note:'Hokkaido Chuo Bus Potato Liner adult one-way fare. Route-cost comparisons use the lowest published online fare; the actual dynamic fare depends on booking date and seat availability.'};
+OPERATOR_DATA[93]={url:'https://www.jrkyushu.co.jp/english/train/ibutama.html',duration:[{from:'2026-01-01',value:52,note:'Published timetable sample: Ibusuki no Tamatebako 3, Kagoshima-Chuo 11:56 → Ibusuki 12:48; other runs take 51–53 minutes.'}],note:'JR Kyushu sightseeing limited express; all seats are reserved. The current fare page does not expose a single total adult fare for this leg, so no fare is marked verified.'};
+OPERATOR_DATA[99]={url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',fare:[{from:'2026-01-01',value:800}],duration:[{from:'2026-01-01',value:34,note:'JR Hokkaido published approximate travel time from Sapporo to Otaru: 34 minutes.'}],note:'JR Hokkaido Rapid Airport / Hakodate Main Line adult one-way fare, non-reserved seat. Reserved seat is ¥1,800.'};
+OPERATOR_DATA[101]={url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',fare:[{from:'2026-01-01',value:9770}],duration:[{from:'2026-01-01',value:230,note:'JR Hokkaido published approximate Sapporo–Hakodate travel time: 3 hours 50 minutes.'}],note:'JR Hokkaido Limited Express Hokuto. All seats are reserved; ¥9,770 adult one-way total listed by the operator.'};
+OPERATOR_DATA[102]={url:'https://www.chuo-bus.co.jp/highway.en/index.cgi?n=0&o=1&ope=det&t=129',fare:[{from:'2026-07-01',value:3530,display:'From ¥3,530 online (dynamic range to ¥5,990); phone fare ¥5,990'}],duration:[{from:'2026-07-01',value:320,note:'Published timetable sample: Sapporo Station 06:45 → Hakodate Station 12:05.'}],note:'Hokkaido Chuo Bus Highway Hakodate-go adult one-way fare. Route-cost comparisons use the lowest published online fare; the actual dynamic fare depends on booking date and seat availability.'};
+OPERATOR_DATA[103]={url:'https://www.jrhokkaido.co.jp/global/english/ticket/regular/index.html',fare:[{from:'2026-01-01',value:5440}],duration:[{from:'2026-01-01',value:85,note:'JR Hokkaido published approximate Sapporo–Asahikawa travel time: 1 hour 25 minutes.'}],note:'JR Hokkaido Limited Express Lilac/Kamui adult one-way fare.'};
+OPERATOR_DATA[143]={url:'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf',fare:[{from:'2026-03-14',value:528,display:'¥528 (IC fare)'}],note:'JR East adult ordinary IC fare Tokyo–Yokohama; paper ticket ¥530. Effective March 14, 2026.'};
+OPERATOR_DATA[161]={url:'https://www.jreast.co.jp/2026unchin-kaitei/assets/pdf/hosoku.pdf',fare:[{from:'2026-03-14',value:528,display:'¥528 (IC fare)'}],note:'JR East adult ordinary IC fare Tokyo–Yokohama; paper ticket ¥530. Effective March 14, 2026.'};
+OPERATOR_DATA[328]={url:'https://visit-nagano.alpico.co.jp/timetable/takayama-matsumoto-winter',fare:[{from:'2026-11-16',to:'2027-03-31',value:4400}],note:'Alpico adult one-way Matsumoto Bus Terminal–Takayama Bus Center fare for 2026 winter season. Current winter page lists ¥4,400; timetable is marked preparing, so duration remains unverified.'};
+// Correct an inherited fare error: these two edges are Shirakawago–Kanazawa, not Takayama–Shirakawago.
+OPERATOR_DATA[330]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus published adult one-way Shirakawago–Kanazawa fare; timetable duration is not verified for this connection.'};
+OPERATOR_DATA[335]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],note:'Nōhi Bus published adult one-way Shirakawago–Kanazawa fare; timetable duration is not verified for this connection.'};
+OPERATOR_DATA[334]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],duration:[{from:'2026-01-01',to:'2027-03-31',value:50,note:'Published sample timetable: Takayama Bus Terminal 07:20 → Shirakawago 08:10.'}],note:'Nōhi Bus adult one-way Takayama–Shirakawago fare and published 50-minute sample journey.'};
+OPERATOR_DATA[329]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2026-11-30',value:2800},{from:'2026-12-01',to:'2027-03-31',value:2900}],duration:[{from:'2026-01-01',to:'2027-03-31',value:50,note:'Published sample timetable: Takayama Bus Terminal 07:20 → Shirakawago 08:10.'}],note:'Nōhi Bus adult one-way Takayama–Shirakawago fare and published 50-minute sample journey.'};
+OPERATOR_DATA[338]={url:'https://www.nouhibus.co.jp/route_bus/shirakawago_en/',fare:[{from:'2026-01-01',to:'2027-03-31',value:2400}],note:'Nōhi Bus published adult one-way Shirakawago–Toyama fare; this edge is the reverse direction Toyama–Shirakawago. Timetable duration is not confirmed.'};
+// Miyajima JR ferry: fare and crossing time are both explicitly published by the operator.
+OPERATOR_DATA[531]={url:'https://jr-miyajimaferry.co.jp/en/timetable/',fare:[{from:'2026-01-01',to:'2027-03-31',value:180}],duration:[{from:'2026-01-01',to:'2027-03-31',value:10,note:'Operator says the crossing takes about 10 minutes.'}],note:'JR West Miyajima Ferry adult one-way passenger fare. Separate ¥100 Miyajima Visitor Tax is charged on island entry.'};
+
+// Tsugaru Kaikyo Ferry: adult Standard one-way fare by published 2026/27 season.
+OPERATOR_DATA[104]={url:'https://www.tsugarukaikyo.co.jp/global/en/hakodate-aomori/',fare:[
+ {from:'2026-10-01',to:'2026-12-26',value:3160,display:'¥3,160 (Standard, period A)'},
+ {from:'2026-12-27',to:'2027-01-04',value:3720,display:'¥3,720 (Standard, period B)'},
+ {from:'2027-01-05',to:'2027-03-31',value:3160,display:'¥3,160 (Standard, period A)'}
+],duration:[{from:'2026-09-17',to:'2026-12-29',value:220,note:'Published normal timetable sample is about 3h40; individual sailings range around 3h35–3h45 and seasonal timetables may differ.'},{from:'2027-01-05',to:'2027-01-13',value:220,note:'Published normal timetable sample is about 3h40; individual sailings range around 3h35–3h45.'},{from:'2027-02-28',to:'2027-03-31',value:220,note:'Published normal timetable sample is about 3h40; individual sailings range around 3h35–3h45.'}],note:'Tsugaru Kaikyo Ferry adult passenger Standard class, one-way. Fare periods A/B are date-dependent; the operator also lists a C period on other calendar dates. Duration is a representative published timetable sample.'};
+OPERATOR_DATA[106]={url:'https://www.tsugarukaikyo.co.jp/global/en/hakodate-oma/',fare:[
+ {from:'2026-10-01',to:'2026-12-26',value:2520,display:'¥2,520 (Standard, period A)'},
+ {from:'2026-12-27',to:'2027-01-04',value:2980,display:'¥2,980 (Standard, period B)'},
+ {from:'2027-01-05',to:'2027-03-31',value:2520,display:'¥2,520 (Standard, period A)'}
+],duration:[{from:'2026-01-01',value:90,note:'Published Hakodate–Oma timetable sample: 90 minutes; departure times are seasonal.'}],note:'Tsugaru Kaikyo Ferry adult Standard passenger fare, one-way. Fare periods vary by date and cabin/seat class.'};
+
+// Shin Nihonkai Ferry: published minimum adult fares for the named Tourist cabin class,
+// Period A only (Nov 1, 2026–Feb 28, 2027). Other cabin classes and later periods cost more.
+const snfPeriodA='2026-11-01',snfPeriodEnd='2027-02-28';
+OPERATOR_DATA[112]={url:'https://www.snf.jp/guide/fare/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:10500,display:'¥10,500 (Tourist B/A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1095,note:'Published northbound timetable: Niigata 22:30 → Akita next day 05:05 (calls at Akita) → Tomakomai East Port 16:45; elapsed time 18h15.'}],note:'Shin Nihonkai Ferry Niigata–Tomakomai East Port via Akita. Period-A adult Tourist B/A fare; one-way. Sailing days and schedule vary; itinerary stays aboard through the Akita call.'};
+OPERATOR_DATA[113]={url:'https://www.snf.jp/guide/fare/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:7400,display:'¥7,400 (Tourist B/A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:630,note:'Published northbound timetable: Akita 06:15 → Tomakomai East Port 16:45 (10h30).'}],note:'Shin Nihonkai Ferry Akita–Tomakomai East Port. Period-A adult Tourist B/A fare; one-way. The reverse sailing is 12h05 and is recorded as a separate directional service.'};
+OPERATOR_DATA[114]={url:'https://www.snf.jp/guide/fare/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:12000,display:'¥12,000 (Tourist A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1235,note:'Published northbound timetable: Tsuruga 23:55 → Tomakomai East Port next day 20:30 (20h35).'}],note:'Shin Nihonkai Ferry direct Tsuruga–Tomakomai East Port. Period-A adult Tourist A fare; one-way. Reverse crossing is 21h and recorded separately.'};
+OPERATOR_DATA[115]={url:'https://www.snf.jp/guide/fare/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:10500,display:'¥10,500 (Tourist A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:990,note:'Published northbound timetable: Niigata 12:00 → Otaru next day 04:30 (16h30); southbound published schedule is also 16h30.'}],note:'Shin Nihonkai Ferry Niigata–Otaru. Period-A adult Tourist A fare; one-way. Northbound sailings Tue–Sun and southbound Mon–Sat in the published timetable.'};
+OPERATOR_DATA[116]={url:'https://www.snf.jp/guide/fare/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:12000,display:'¥12,000 (Tourist A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1255,note:'Published northbound timetable: Maizuru 23:50 → Otaru next day 20:45 (20h55). Reverse timetable is 21h45.'}],note:'Shin Nihonkai Ferry Maizuru–Otaru. Period-A adult Tourist A fare; one-way.'};
+
+// Official shuttle to the corrected Tomakomai East Port node.
+OPERATOR_DATA[eastPortShuttleId]={url:'https://www.snf.jp/guide/embark/',fare:[{from:'2026-10-01',value:1500}],duration:[{from:'2026-01-01',value:45,note:'Shin Nihonkai Ferry official access page: about 45 minutes from Minami-Chitose Station.'}],note:'Donan Bus direct ferry access shuttle between JR Minami-Chitose Station and Tomakomai East Port. Adult ¥1,500, about 45 minutes; operates on ferry service days only, and advance application by the previous day is required for online-booking passengers.'};
+
+// Taiheiyo Ferry published schedules, with separate directional return records where needed.
+OPERATOR_DATA[108]={url:'https://www.taiheiyo-ferry.co.jp/josen/',duration:[{from:'2026-01-01',value:920,note:'Published Sendai departure 19:40 → Tomakomai West Port next day 11:00 (15h20).'}],note:'Taiheiyo Ferry Sendai–Tomakomai West Port northbound schedule. Adult fare remains date/cabin dependent and is not marked verified in this record.'};
+OPERATOR_DATA[109]={url:'https://www.taiheiyo-ferry.co.jp/josen/',duration:[{from:'2026-01-01',value:1300,note:'Published Nagoya departure 19:00 → Sendai Port next day 16:40 (21h40); reverse timetable is also 21h40.'}],note:'Taiheiyo Ferry Nagoya–Sendai route. Adult fare remains date/cabin dependent and is not marked verified in this record.'};
+OPERATOR_DATA[110]={url:'https://www.taiheiyo-ferry.co.jp/josen/',duration:[{from:'2026-01-01',value:2400,note:'Published Nagoya departure 19:00 → Tomakomai West Port on the second following day at 11:00 (40 hours).'}],note:'Taiheiyo Ferry Nagoya–Tomakomai West Port via Sendai. Adult fare remains date/cabin dependent and is not marked verified in this record.'};
+
+// Direction-specific return legs for services whose published timetables differ by direction.
+OPERATOR_DATA[reverseServiceIds[108]]={url:'https://www.taiheiyo-ferry.co.jp/josen/',duration:[{from:'2026-01-01',value:900,note:'Published reverse timetable: Tomakomai West Port 19:00 → Sendai Port next day 10:00 (15 hours).'}],note:'Taiheiyo Ferry Tomakomai–Sendai reverse direction; current operator timetable. Fare remains unverified for this connection.'};
+OPERATOR_DATA[reverseServiceIds[110]]={url:'https://www.taiheiyo-ferry.co.jp/josen/',duration:[{from:'2026-01-01',value:2370,note:'Published reverse timetable: Tomakomai West Port 19:00 → Nagoya Port two days later 10:30 (39h30).'}],note:'Taiheiyo Ferry Tomakomai–Nagoya reverse direction via Sendai; current operator timetable. Fare remains unverified for this connection.'};
+OPERATOR_DATA[reverseServiceIds[112]]={url:'https://www.snf.jp/guide/time_schedule/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:10500,display:'¥10,500 (Tourist B/A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1200,note:'Published southbound timetable: Tomakomai East Port 19:30 → Akita next day 07:35 → Niigata 15:30 (20h).'}],note:'Shin Nihonkai Ferry Tomakomai East Port–Niigata via Akita; reverse direction of the northbound call route. Tourist B/A period-A fare.'};
+OPERATOR_DATA[reverseServiceIds[113]]={url:'https://www.snf.jp/guide/time_schedule/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:7400,display:'¥7,400 (Tourist B/A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:725,note:'Published southbound timetable: Tomakomai East Port 19:30 → Akita next day 07:35 (12h05).'}],note:'Shin Nihonkai Ferry Tomakomai East Port–Akita reverse crossing; Tourist B/A period-A fare.'};
+OPERATOR_DATA[reverseServiceIds[114]]={url:'https://www.snf.jp/guide/time_schedule/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:12000,display:'¥12,000 (Tourist A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1260,note:'Published southbound timetable: Tomakomai East Port 23:30 → Tsuruga next day 20:30 (21 hours).'}],note:'Shin Nihonkai Ferry Tomakomai East Port–Tsuruga reverse crossing; Tourist A period-A fare.'};
+OPERATOR_DATA[reverseServiceIds[116]]={url:'https://www.snf.jp/guide/time_schedule/',fare:[{from:snfPeriodA,to:snfPeriodEnd,value:12000,display:'¥12,000 (Tourist A, period A)'}],duration:[{from:snfPeriodA,to:snfPeriodEnd,value:1305,note:'Published southbound timetable: Otaru 23:30 → Maizuru next day 21:15 (21h45).'}],note:'Shin Nihonkai Ferry Otaru–Maizuru reverse crossing; Tourist A period-A fare.'};
+
+
+// Additional lowest-class ferry fare checks (adult one-way, official operator tariffs).
+OPERATOR_DATA[105]={url:'https://www.seikan-ferry.co.jp/fare/',fare:[
+ {from:'2026-04-01',to:'2026-05-31',value:2700,display:'¥2,700 (standard passenger fare, normal season)'},
+ {from:'2026-06-01',to:'2026-09-30',value:3200,display:'¥3,200 (standard passenger fare, busy season)'},
+ {from:'2026-10-01',to:'2027-05-31',value:2700,display:'¥2,700 (standard passenger fare, normal season)'}
+],note:'Seikan Ferry Aomori–Hakodate adult one-way foot-passenger fare. Normal season is October–May; busy season is June–September. The current published tariff revision took effect April 1, 2026.'};
+OPERATOR_DATA[107]={url:'https://www.silverferry.jp/fare/_2023/index_2701_newfare.html',fare:[
+ {from:'2026-01-01',to:'2026-12-31',value:6000,display:'¥6,000 (2nd class)'},
+ {from:'2027-01-01',to:'2027-03-31',value:6500,display:'¥6,500 (2nd class)'}
+],note:'Silver Ferry Hachinohe–Tomakomai adult one-way fare. 2nd class is the lowest passenger category; revised fare takes effect January 1, 2027.'};
+OPERATOR_DATA[123]={url:'https://www.cityline.co.jp/fare',fare:[{from:'2026-12-01',to:'2026-12-31',value:7700,display:'From ¥7,700 (Economy, period A)'}],note:'Meimon Taiyo Ferry Osaka Nanko–Shinmoji adult one-way Economy cabin, the lowest passenger class. The December 2026 fare calendar ranges from period A ¥7,700 to higher B/C prices; check the sailing date.'};
+OPERATOR_DATA[125]={url:'https://www.miyazakicarferry.com/telfareperiod/2026win/',fare:[
+ {from:'2026-10-01',to:'2026-12-25',value:14360,display:'¥14,360 (Tourist, regular period)'},
+ {from:'2026-12-26',to:'2027-01-04',value:16010,display:'¥16,010 (Tourist, busy period)'},
+ {from:'2027-01-05',to:'2027-01-10',value:14360,display:'¥14,360 (Tourist, regular period)'}
+],note:'Miyazaki Car Ferry Kobe–Miyazaki adult one-way Tourist class, the lowest passenger class. Operator fare table is published only through January 10, 2027; later sailings remain unverified.'};
+OPERATOR_DATA[129]={url:'https://nankai-ferry.co.jp/price/',fare:[{from:'2025-10-01',to:'2027-03-31',value:2500,display:'¥2,500 (adult foot passenger)'}],note:'Nankai Ferry Wakayama–Tokushima adult one-way pedestrian fare. Green Seat is an optional supplement (+¥500 online or +¥1,000 onboard) and is excluded from the lowest standard fare.'};
+OPERATOR_DATA[135]={url:'https://tqf.co.jp/en/fare/',fare:[
+ {from:'2026-12-01',to:'2026-12-19',value:14000,display:'¥14,000 (Tourist A, period A)'},
+ {from:'2026-12-20',to:'2026-12-24',value:18000,display:'¥18,000 (Tourist A, period B)'},
+ {from:'2026-12-25',to:'2027-01-03',value:20000,display:'¥20,000 (Tourist A, period C)'},
+ {from:'2027-01-04',to:'2027-01-11',value:18000,display:'¥18,000 (Tourist A, period B)'},
+ {from:'2027-01-12',to:'2027-01-31',value:14000,display:'¥14,000 (Tourist A, period A)'}
+],note:'Tokyo Kyushu Ferry Yokosuka–Shinmoji adult one-way basic fare, Tourist A berth (lowest basic cabin category). Operator has published fare periods only through January 31, 2027; later dates remain unverified.'};
+OPERATOR_DATA[530]={url:'https://kyusho-ferry.co.jp/fare/',fare:[{from:'2026-01-01',value:1180,display:'¥1,180 (adult passenger)'}],note:'Kyusho Ferry Kumamoto–Shimabara adult one-way foot-passenger fare; no cabin-class supplement applies.'};
+
+// Taiheiyo Ferry: lowest 2等和室 (second-class Japanese room), period-A fare floor.
+OPERATOR_DATA[108]={url:'https://www.taiheiyo-ferry.co.jp/koro/unchin/tomakomai-sendai-a-k.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:9500,display:'From ¥9,500 (2nd Class Japanese Room, period A)'}],duration:[{from:'2026-01-01',value:920,note:'Published Sendai departure 19:40 → Tomakomai West Port next day 11:00 (15h20).'}],note:'Taiheiyo Ferry Sendai–Tomakomai adult one-way lowest class is 2nd Class Japanese Room. ¥9,500 is the published period-A floor; B/C/D fare periods are higher.'};
+OPERATOR_DATA[109]={url:'https://www.taiheiyo-ferry.co.jp/koro/unchin/sendai-nagoya-a-k.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:8200,display:'From ¥8,200 (2nd Class Japanese Room, period A)'}],duration:[{from:'2026-01-01',value:1300,note:'Published Nagoya departure 19:00 → Sendai Port next day 16:40 (21h40); reverse timetable is also 21h40.'}],note:'Taiheiyo Ferry Nagoya–Sendai adult one-way lowest class is 2nd Class Japanese Room. ¥8,200 is the published period-A floor; B/C/D fare periods are higher.'};
+OPERATOR_DATA[110]={url:'https://www.taiheiyo-ferry.co.jp/koro/unchin/tomakomai-nagoya-a-k.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:12300,display:'From ¥12,300 (2nd Class Japanese Room, period A)'}],duration:[{from:'2026-01-01',value:2400,note:'Published Nagoya departure 19:00 → Tomakomai West Port on the second following day at 11:00 (40 hours).'}],note:'Taiheiyo Ferry Nagoya–Tomakomai via Sendai adult one-way lowest class is 2nd Class Japanese Room. ¥12,300 is the published period-A floor; B/C/D fare periods are higher.'};
+OPERATOR_DATA[reverseServiceIds[108]]={url:'https://www.taiheiyo-ferry.co.jp/koro/unchin/tomakomai-sendai-a-k.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:9500,display:'From ¥9,500 (2nd Class Japanese Room, period A)'}],duration:[{from:'2026-01-01',value:900,note:'Published reverse timetable: Tomakomai West Port 19:00 → Sendai Port next day 10:00 (15 hours).'}],note:'Taiheiyo Ferry Tomakomai–Sendai adult one-way lowest class is 2nd Class Japanese Room. ¥9,500 is the published period-A floor; B/C/D fare periods are higher.'};
+OPERATOR_DATA[reverseServiceIds[110]]={url:'https://www.taiheiyo-ferry.co.jp/koro/unchin/tomakomai-nagoya-a-k.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:12300,display:'From ¥12,300 (2nd Class Japanese Room, period A)'}],duration:[{from:'2026-01-01',value:2370,note:'Published reverse timetable: Tomakomai West Port 19:00 → Nagoya Port two days later 10:30 (39h30).'}],note:'Taiheiyo Ferry Tomakomai–Nagoya via Sendai adult one-way lowest class is 2nd Class Japanese Room. ¥12,300 is the published period-A floor; B/C/D fare periods are higher.'};
+
+// MOL Sunflower: use the cheapest passenger cabin published for each route.
+OPERATOR_DATA[120]={url:'https://www.ferry-sunflower.co.jp/route/osaka-beppu/fee/',fare:[
+ {from:'2026-10-01',to:'2026-12-31',value:15390,display:'From ¥15,390 (Private Bed, period A)'},
+ {from:'2027-01-01',to:'2027-03-31',value:16070,display:'From ¥16,070 (Private Bed, period A)'}
+],note:'MOL Sunflower Osaka–Beppu adult one-way fare. Private Bed is the lowest published passenger cabin on this route; period A is the minimum fare period, with B/C/D higher.'};
+OPERATOR_DATA[121]={url:'https://www.ferry-sunflower.co.jp/route/kobe-oita/fee/',fare:[
+ {from:'2026-10-01',to:'2026-12-31',value:9850,display:'From ¥9,850 (Tourist, period A)'},
+ {from:'2027-01-01',to:'2027-03-31',value:9380,display:'From ¥9,380 (Tourist, period A)'}
+],note:'MOL Sunflower Kobe–Oita adult one-way fare. Tourist is the lowest passenger class (base Private Bed fare less the published Tourist class difference); period A is the minimum fare period.'};
+OPERATOR_DATA[122]={url:'https://www.ferry-sunflower.co.jp/route/osaka-shibushi/fee/',fare:[
+ {from:'2026-10-01',to:'2026-12-31',value:12640,display:'From ¥12,640 (Tourist, period A)'},
+ {from:'2027-01-01',to:'2027-03-31',value:13420,display:'From ¥13,420 (Tourist, period A)'}
+],note:'MOL Sunflower Osaka–Shibushi adult one-way fare. Tourist is the lowest passenger class (base Private Bed fare less the published Tourist class difference); period A is the minimum fare period.'};
+
+
+
+// Additional operator fare verification (checked 7 Dec 2026). Adult one-way fares;
+// fare records are limited to the dates or price conditions actually published by the operator.
+OPERATOR_DATA[72]={url:'https://nishitetsu.jp/bus/highwaybus/rosen/kyushugo/',fare:[{from:'2026-12-07',to:'2027-03-31',value:2900,display:'¥2,900 (standard adult one-way)'}],note:'Nishitetsu Kyushu-go Fukuoka (Hakata/Tenjin)–Nagasaki adult one-way standard fare. The ¥2,250-per-ride web price requires buying a four-ticket bundle and is not the single-ticket fare used here.'};
+OPERATOR_DATA[77]={url:'https://www.nishitetsu.jp/bus/highwaybus/rosen/yufuin/',fare:[{from:'2026-12-07',to:'2027-03-31',value:3250,display:'¥3,250 (standard adult one-way)'}],note:'Nishitetsu Fukuoka–Yufuin adult one-way standard fare. A ¥2,880 web fare is available only with the qualifying 7-day advance-purchase condition; the regular single-ticket fare is used here.'};
+OPERATOR_DATA[79]={url:'https://kamenoibus.com/archive/3381.html',fare:[{from:'2026-10-01',to:'2027-03-31',value:1100,display:'¥1,100 (adult one-way)'}],note:'Kamenoi Bus temporary direct Beppu Station–Yufuin Station Bus Center service, published for 1 Oct 2026–31 Mar 2027. The cited direct departure is 09:30 and is subject to service/date and capacity; this fare does not imply frequent all-day departures.'};
+OPERATOR_DATA[111]={url:'https://ftp.sunflower.co.jp/route/fare/twilight/pdf/tariff202610.pdf',fare:[
+ {from:'2026-11-16',to:'2026-12-18',value:11550,display:'¥11,550 (Tourist, period A)'},
+ {from:'2027-01-18',to:'2027-01-29',value:11550,display:'¥11,550 (Tourist, period A)'},
+ {from:'2027-02-15',to:'2027-02-28',value:11550,display:'¥11,550 (Tourist, period A)'},
+ {from:'2026-10-01',to:'2026-10-08',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2026-10-13',to:'2026-11-15',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2026-12-19',to:'2026-12-22',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2027-01-04',to:'2027-01-17',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2027-01-30',to:'2027-02-14',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2027-03-01',to:'2027-03-11',value:13750,display:'¥13,750 (Tourist, period B)'},
+ {from:'2026-10-09',to:'2026-10-12',value:16500,display:'¥16,500 (Tourist, period C)'},
+ {from:'2026-12-23',to:'2026-12-24',value:16500,display:'¥16,500 (Tourist, period C)'},
+ {from:'2027-03-12',to:'2027-03-31',value:16500,display:'¥16,500 (Tourist, period C)'},
+ {from:'2027-01-01',to:'2027-01-03',value:20350,display:'¥20,350 (Tourist, period D)'},
+ {from:'2026-12-25',to:'2026-12-31',value:23100,display:'¥23,100 (Tourist, period E)'}
+],note:'MOL Sunflower Oarai–Tomakomai adult one-way Tourist class, the lowest passenger class in the published tariff. Fare periods above follow Oarai departure dates in the operator tariff; Tomakomai-origin return sailings use a different calendar, so check the linked table before pricing the reverse direction.'};
+OPERATOR_DATA[351]={url:'https://marixline.com/assets/library/73835149c5a6bee8b12a845bf525bc2a.pdf',fare:[{from:'2026-12-07',to:'2026-12-31',value:10710,display:'¥10,710 (2nd class, current fuel surcharge included)'}],note:'Marix Line Naze (Amami Oshima)–Naha adult one-way 2nd class: base fare ¥9,750 plus the operator-published ¥960 fuel-oil surcharge effective 2 Sep 2026. Surcharge is date-sensitive and should be rechecked if the operator updates it.'};
+
+OPERATOR_DATA[136]={url:'https://www.jrhokkaido.co.jp/ekinet_jrticket/page.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:1680,display:'¥1,680 (ordinary local train)'}],note:'JR Hokkaido published adult one-way basic fare Sapporo–Tomakomai. This edge is the ordinary local-train option; no limited-express surcharge applies.'};
+OPERATOR_DATA[138]={url:'https://www.jrhokkaido.co.jp/ekinet_jrticket/page.html',fare:[{from:'2026-12-07',to:'2027-03-31',value:3480,display:'¥3,480 (Limited Express Suzuran, reserved seat)'}],note:'JR Hokkaido adult one-way standard total for Sapporo–Tomakomai on Limited Express Suzuran: ¥1,680 basic fare plus the regular reserved-seat express charge. All seats on JR Hokkaido limited express trains are reserved; this is the lowest seat category offered on this service.'};
+OPERATOR_DATA[353]={url:'https://www.yakushimaferry.com/wp-content/uploads/sites/5/2026/12/8a204635229cc568e63db1bd6f29a526.pdf#page=2',fare:[
+ {from:'2026-12-07',to:'2027-01-03',value:2350,display:'¥2,350 (2nd class, adult foot passenger)'},
+ {from:'2027-01-04',to:'2027-03-31',value:2800,display:'¥2,800 (2nd class, adult foot passenger)'}
+],note:'Ferry Hibiscus Nishinoomote (Tanegashima)–Miyanoura (Yakushima) adult 2nd-class foot-passenger fare, valid through 3 Jan 2027 before the announced increase. Operator notice announces ¥2,800 from 4 Jan 2027, replacing ¥2,350; this is not the faster Toppy/Rocket hydrofoil service.'};
+
+// Additional operator-source fare checks — December 7, 2026 continuation.
+// Adult one-way fare records only. For online dynamic/seasonal fares, display and note
+// retain the qualification; values are the lowest published eligible adult fare.
+// These additions intentionally alter fare metadata only; routes, times and UI are untouched.
+
+// JR Bus Chugoku Mikoto: date-specific S/A/B fare calendar, through 31 Jan 2027.
+// Preserve the existing operator-published sample duration on edge 57.
+Object.assign(OPERATOR_DATA[57], {
+ url:'https://chugoku-jrbus.co.jp/express/detail/0009/',
+ fare:[
+  {from:'2026-12-07',to:'2026-12-10',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2026-12-11',to:'2026-12-13',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2026-12-14',to:'2026-12-17',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2026-12-18',to:'2026-12-20',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2026-12-21',to:'2026-12-24',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2026-12-25',to:'2026-12-25',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2026-12-26',to:'2026-12-31',value:4800,display:'¥4,800 (S fare calendar)'},
+  {from:'2027-01-01',to:'2027-01-03',value:4800,display:'¥4,800 (S fare calendar)'},
+  {from:'2027-01-04',to:'2027-01-04',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2027-01-05',to:'2027-01-07',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2027-01-08',to:'2027-01-08',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2027-01-09',to:'2027-01-11',value:4800,display:'¥4,800 (S fare calendar)'},
+  {from:'2027-01-12',to:'2027-01-14',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2027-01-15',to:'2027-01-17',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2027-01-18',to:'2027-01-21',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2027-01-22',to:'2027-01-24',value:4600,display:'¥4,600 (A fare calendar)'},
+  {from:'2027-01-25',to:'2027-01-28',value:4400,display:'¥4,400 (B fare calendar)'},
+  {from:'2027-01-29',to:'2027-01-31',value:4600,display:'¥4,600 (A fare calendar)'}
+ ],
+ note:'JR Bus Chugoku Mikoto adult one-way fare for Hiroshima Station/Hiroshima Bus Center–Izumo Station. The operator publishes an S/A/B date calendar: S ¥4,800, A ¥4,600, B ¥4,400. Date-specific fares are recorded only for the published calendar period 7 Dec 2026–31 Jan 2027; recheck if traveling after that period.'
+});
+
+// Miyazaki Kotsu Phoenix: web-only dynamic adult fare floor, not a guaranteed fixed price.
+OPERATOR_DATA[76]={
+ url:'https://www.miyakoh.co.jp/bus/express/phoenix.html',
+ fare:[{from:'2026-12-07',value:3500,display:'From ¥3,500 online (dynamic fare ¥3,500–¥7,000)'}],
+ note:'Miyazaki Kotsu Phoenix adult one-way Fukuoka–Miyazaki fare. The operator lists a standard fare of ¥7,000 and a web-only dynamic range of ¥3,500–¥7,000; the lowest online price is used for low-cost comparison, but depends on booking timing and availability. Advance reservation required.'
+};
+
+// Fujikyu Bus: Shinjuku–Kawaguchiko online adult fare is lower than counter fare.
+OPERATOR_DATA[331]={
+ url:'https://bus.fujikyu.co.jp/lp/en-shinjuku-kawaguchiko/',
+ fare:[{from:'2026-12-07',value:2000,display:'¥2,000 (adult one-way, online)'}],
+ note:'Fujikyu Bus direct Shinjuku Expressway Bus Terminal–Kawaguchiko Station. Official adult online fare ¥2,000 each way; counter fare is ¥2,200. Uses the lowest generally bookable adult one-way option.'
+};
+
+// Shari Bus: 2026 seasonal service only; no fare is carried beyond the published operating period.
+OPERATOR_DATA[344]={
+ url:'https://www.sharibus.co.jp/pdf/2026_shiretokos1.pdf',
+ fare:[{from:'2026-04-28',to:'2026-10-31',value:1200,display:'¥1,200 (adult one-way; seasonal service)'}],
+ note:'Shari Bus Abashiri Line adult one-way Abashiri–Shari fare. Operator timetable states one round trip Monday–Friday only (weekends and public holidays do not operate) during 28 Apr–31 Oct 2026. Fare is verified only within that published service period.'
+};
+OPERATOR_DATA[345]={
+ url:'https://www.sharibus.co.jp/pdf/2026_shiretokos1.pdf',
+ fare:[{from:'2026-04-28',to:'2026-10-31',value:2100,display:'¥2,100 (adult one-way; seasonal service)'}],
+ note:'Shari Bus Shiretoko Line adult one-way Shari Bus Terminal–Shiretoko Nature Center fare. The operator timetable and fare table cover 28 Apr–31 Oct 2026 only; seasonal departures and onward connections should be checked before travel.'
+};
+
+// Hokkaido Chuo Bus High-Speed Furano-go: fare sheet is for the published summer timetable period.
+OPERATOR_DATA[346]={
+ url:'https://www.chuo-bus.co.jp/highway/index.cgi?n=9&ope=det&t=149',
+ fare:[{from:'2026-07-01',to:'2026-11-30',value:2700,display:'¥2,700 (adult one-way; published summer fare)'}],
+ note:'Hokkaido Chuo Bus High-Speed Furano-go adult one-way Sapporo–Furano fare. The operator page updated 1 Jul 2026 (summer timetable) lists Furano–Sapporo at ¥2,700. Applied only through 30 Nov 2026; a later winter fare/timetable was not confirmed in this check.'
+};
+
+// Shimatetsu ordinary bus fares from the timetable revised 1 Oct 2026.
+OPERATOR_DATA[473]={
+ url:'https://shimatetsu.co.jp/storage/content-post/o1oxgaqA18Jlty3ajasLkyx5qRKRPCDGS3Gb1xUS.pdf',
+ fare:[{from:'2026-10-01',value:1700,display:'¥1,700 (adult one-way)'}],
+ note:'Shimatetsu ordinary adult one-way fare Isahaya Station–Unzen. The operator timetable revised 1 Oct 2026 lists ¥1,700 at Unzen on the Isahaya-to-Shimabara route fare table; any onward journey beyond Unzen is separate.'
+};
+OPERATOR_DATA[474]={
+ url:'https://shimatetsu.co.jp/storage/content-post/o1oxgaqA18Jlty3ajasLkyx5qRKRPCDGS3Gb1xUS.pdf',
+ fare:[{from:'2026-10-01',value:1000,display:'¥1,000 (adult one-way)'}],
+ note:'Shimatetsu ordinary adult one-way fare Shimabara Station Front–Unzen from the operator timetable revised 1 Oct 2026. This covers the Shimabara–Unzen segment only.'
+};
+
+// Hokkaido Chuo Bus / JR Bus Asahikawa–Mombetsu fare revised 11 Dec 2026.
+OPERATOR_DATA[479]={
+ url:'https://www.chuo-bus.co.jp/highway/pocket.20261211/pdf/monbetsu.pdf',
+ fare:[{from:'2026-12-11',value:3600,display:'¥3,600 (adult one-way; from 11 Dec 2026)'}],
+ note:'Asahikawa–Mombetsu adult one-way fare on the Hokkaido Chuo Bus / JR Bus / Dohoku Bus Ryuhyo Monbetsu-go. The operator fare sheet is effective 11 Dec 2026 and lists ¥3,600; reservation required and all seats are reserved.'
+};
+
+for(const e of edges){e.operatorData=OPERATOR_DATA[e.id]||null;delete e.verified;}
+
+const defaultState={transportMode:'combined',pass:3,passType:'all',startDate:'',purchaseDate:'',includeLocal:true,localModes:{train:true,shinkansen:true,bus:true,ferry:true,walk:true},days:[{notes:'',legs:[]}],activeDay:0,origin:'tokyo'};
+function normalizeState(t){
+ const src=t&&typeof t==='object'?t:{};
+ const days=Array.isArray(src.days)?src.days.filter(d=>d&&typeof d==='object').map(d=>({notes:String(d.notes||''),legs:Array.isArray(d.legs)?d.legs.filter(l=>l&&typeof l==='object'):[]})):[];
+ const safeDays=days.length?days:[{notes:'',legs:[]}];
+ const active=Number.isInteger(src.activeDay)?Math.max(0,Math.min(src.activeDay,safeDays.length-1)):0;
+ const mode=src.transportMode==='local'?'local':'combined';
+ const localModes={...defaultState.localModes};
+ if(src.localModes&&typeof src.localModes==='object')for(const k of Object.keys(localModes))if(typeof src.localModes[k]==='boolean')localModes[k]=src.localModes[k];
+ return {...defaultState,...src,transportMode:mode,days:safeDays,activeDay:active,localModes,pass:[3,5,7].includes(+src.pass)?+src.pass:defaultState.pass,passType:src.passType==='weekday'?'weekday':'all'};
+}
+let S;try{const t=JSON.parse(localStorage.getItem('jbl-atlas-v2'));S=t&&Array.isArray(t.days)?normalizeState(t):structuredClone(defaultState)}catch{S=structuredClone(defaultState)}
+let result=[],selectedRoute=0,map,routeLayer,networkLayer,stopLayer,gridLayer,mapFilter='all',showAll=false,selectedCity=null,missingLink=null,searchDiagnostic='';let startFocus=null,reachDist={};const save=()=>{try{localStorage.setItem('jbl-atlas-v2',JSON.stringify(S))}catch{}};
+const current=()=>{for(let i=S.activeDay;i>=0;i--){let l=S.days[i]?.legs;if(l?.length)return l[l.length-1].b}return S.origin};
+const fmt=t=>{t=Math.round(t);return t>=60?`${Math.floor(t/60)}h ${t%60?`${t%60}m`:''}`.trim():`${t}m`},money=n=>`¥${Math.round(n).toLocaleString()}`;
+const other=e=>e.mode!=='jbl',eligible=e=>e.mode==='jbl';
+function localTodayISO(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function planISO(){return S.startDate||localTodayISO()}
+function selectPeriod(records,iso=planISO()){if(!records)return null;const list=Array.isArray(records)?records:[records];return list.find(r=>(!r.from||iso>=r.from)&&(!r.to||iso<=r.to))||null}
+function verifiedFare(e,iso=planISO()){if(e.mode==='jbl')return null;if(e.mode==='walk')return {value:0,note:'No fare for pedestrian transfer'};return selectPeriod(e.operatorData?.fare,iso)}
+function verifiedDuration(e,iso=planISO()){return selectPeriod(e.operatorData?.duration,iso)}
+// Internal values remain available for route-ranking heuristics, but are never presented as confirmed prices/times.
+function fareFor(e){if(e.mode==='jbl'||e.mode==='walk')return 0;return verifiedFare(e)?.value??e.yen}
+function fareText(e,iso=planISO()){if(e.mode==='jbl')return 'Included with JBL Pass';if(e.mode==='walk')return 'No fare';const v=verifiedFare(e,iso);return v?`${v.display||money(v.value)} · published fare`:'Fare not yet operator-verified'}
+function durationText(e,iso=planISO()){const v=verifiedDuration(e,iso);return v?`${fmt(v.value)} · published duration`:'Duration not yet operator-verified'}
+function verificationHtml(e,iso=planISO()){if(e.mode==='jbl')return '<span class="verified-pill">JBL Pass inclusion</span>';if(e.mode==='walk')return '<span class="est-pill">Walking duration is an estimate</span>';const d=e.operatorData;if(!d)return '<span class="est-pill" title="No matching official fare/time data has been recorded; model estimates are hidden">Not yet operator-verified</span>';const bits=[verifiedFare(e,iso)?'fare':'',verifiedDuration(e,iso)?'duration':''].filter(Boolean);return `<a class="verified-pill" href="${esc(d.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Official source ↗</a><span class="verification-note">${bits.length?esc(bits.join(' + ')+' verified'): 'No verified value for selected date'}${d.note?' · '+esc(d.note):''}</span>`;}
+function verifiedFareSummary(legs,iso=planISO()){const billable=legs.map(l=>l.e).filter(e=>e.mode!=='jbl'&&e.mode!=='walk');const known=billable.map(e=>verifiedFare(e,iso)).filter(Boolean);const missing=billable.length-known.length;const sum=known.reduce((n,v)=>n+v.value,0),variable=known.some(v=>v.display);const total=`Published lowest-fare total ${money(sum)}`;return billable.length?(missing?`Published lowest-fare subtotal ${money(sum)} · ${missing} fare${missing===1?'':'s'} unverified`:total):'No local fare';}
+function verifiedDurationSummary(legs,iso=planISO()){const services=legs.map(l=>l.e).filter(e=>e.mode!=='jbl');const known=services.map(e=>verifiedDuration(e,iso)).filter(Boolean).length;return `${known}/${services.length} local leg${services.length===1?'':'s'} have published durations`;}
+
+function edgeEnabled(e){
+ if(S.transportMode==='local'&&e.mode==='jbl')return false;
+ if(!S.includeLocal&&e.mode!=='jbl')return false;
+ if(S.transportMode==='local'&&e.mode!=='jbl'&&!S.localModes?.[e.mode])return false;
+ return true;
+}
+function neighbors(id){return (graph[id]||[]).filter(e=>edgeEnabled(e)).filter(e=>e.direction==='both'||e.direction==='forward'&&e.a===id||e.direction==='reverse'&&e.b===id).map(e=>({e,to:e.a===id?e.b:e.a}))}
+// Binary-heap Dijkstra supports long inter-island journeys without the old 13-leg cutoff.
+function searchRoute(start,end,kind){
+ if(start===end)return null;
+ const heap=[],best=new Map(),maxLegs=Math.max(34,Object.keys(CITIES).length-1),maxExpanded=300000;
+ const lastService=x=>{const l=x.legs[x.legs.length-1];return l?l.e.mode+'|'+l.e.name:'START'};
+ const stateKey=x=>x.node+'|'+x.legs.filter(l=>l.e.mode==='jbl').length+'|'+lastService(x);
+ const push=x=>{heap.push(x);let i=heap.length-1;while(i){let p=(i-1)>>1;if(heap[p].score<=x.score)break;heap[i]=heap[p];i=p}heap[i]=x};
+ const pop=()=>{const root=heap[0],last=heap.pop();if(heap.length){let i=0;while(true){let l=i*2+1,r=l+1;if(l>=heap.length)break;let c=r<heap.length&&heap[r].score<heap[l].score?r:l;if(heap[c].score>=last.score)break;heap[i]=heap[c];i=c}heap[i]=last}return root};
+ const first={node:start,score:0,min:0,yen:0,legs:[]};push(first);best.set(stateKey(first),0);
+ let expanded=0;
+ while(heap.length&&expanded++<maxExpanded){
+  const cur=pop(),key=stateKey(cur);if(cur.score>(best.get(key)??Infinity)+1e-7)continue;
+  if(cur.node===end)return cur;
+  if(cur.legs.length>=maxLegs)continue;
+  for(const {e,to} of neighbors(cur.node)){
+   // A shortest useful itinerary never needs to visit the same station twice.
+   if(to===start||cur.legs.some(l=>l.from===to))continue;
+   const prevLeg=cur.legs[cur.legs.length-1],sameService=!!prevLeg&&prevLeg.e.mode===e.mode&&prevLeg.e.name===e.name;
+   const prevMode=prevLeg?.e.mode,hasWalkTransfer=prevMode==='walk'||e.mode==='walk';const wait=cur.legs.length&&!sameService&&!hasWalkTransfer?(kind==='fast'?20:35):0,fare=fareFor(e);
+   // Prefer operator-published duration when the selected itinerary date is covered.
+   // Unverified model durations get a small ranking-only uncertainty allowance so a
+   // chain of optimistic estimates does not beat a verified through-service by default.
+   const publishedDuration=verifiedDuration(e),travelMin=publishedDuration?.value??(e.min+8);
+   const w=kind==='fast'?travelMin+wait:kind==='cheap'?fare+travelMin*.65+wait:kind==='few'?100000+travelMin:travelMin+fare/55+wait;
+   const legs=[...cur.legs,{e,from:cur.node,to}],next={node:to,score:cur.score+w,min:cur.min+travelMin+wait,yen:cur.yen+fare,legs};
+   const k2=stateKey(next);if(next.score>=(best.get(k2)??Infinity)-1e-7)continue;best.set(k2,next.score);push(next);
+  }
+ }
+ return null;
+}
+function reachableStops(start){const seen=new Set([start]),queue=[start];for(let i=0;i<queue.length;i++)for(const {to} of neighbors(queue[i]))if(!seen.has(to)){seen.add(to);queue.push(to)}return seen}
+function nearestNetworkGap(start,end){
+ const left=reachableStops(start),right=reachableStops(end);if(left.has(end))return null;
+ let best=null,bestKm=Infinity;for(const a of left)for(const b of right){const km=distance(a,b);if(km<bestKm){bestKm=km;best={a,b,km}}}
+ return best;
+}
+
+function renderRoutes(){
+ let out=$('routes');
+ if(!result.length){
+  if(missingLink){const A=CITIES[missingLink.a],B=CITIES[missingLink.b];out.innerHTML=`<div class="gap-warning"><strong>⚠ No connection found with the selected transport modes.</strong><span>Closest reachable stops on either side of the network gap:</span><span class="gap-pair">${esc(A.name)} ↔ ${esc(B.name)} · about ${missingLink.km.toFixed(1)} km apart</span><small>The red dashed line marks the missing network link. It is a diagnostic gap, not a suggested route.</small></div>`}
+  else if(searchDiagnostic)out.innerHTML=`<div class="warning">${esc(searchDiagnostic)}</div>`;
+  else out.innerHTML='<p class="empty">Select two places and click Find connections. Click a marked city again, or use Clear selection, to deselect it.</p>';
+  drawRoute();return;
+ }
+ const labels={jbl:'JBL Pass bus',bus:'Local / regional bus',train:'Rail / local train',shinkansen:'Shinkansen',ferry:'Ferry',walk:'Walk transfer'};
+ const symbols={jbl:'🚌',bus:'🚍',train:'🚆',shinkansen:'🚄',ferry:'⛴',walk:'🚶'};
+ const iso=planISO();
+ out.innerHTML='<div class="warning" style="margin-bottom:8px">Fastest / Cheapest ranking uses operator-published durations when available. Unverified model durations receive an 8-minute uncertainty allowance for ranking only; fares or times still marked unverified are not confirmed quotes or timetable totals.</div>'+result.map((r,i)=>{
+  let breakdown=r.legs.map((l,n)=>`<div class="route-line"><span class="mode-symbol" title="${esc(labels[l.e.mode]||l.e.mode)}">${symbols[l.e.mode]||'🚏'}</span><div class="legdetail"><span class="route-n">LEG ${n+1}</span><br><strong>${esc(CITIES[l.from].name)} → ${esc(CITIES[l.to].name)}</strong><em><span class="mode-label">${esc(labels[l.e.mode]||l.e.mode)}</span> ${esc(l.e.name)}</em><em>${esc(durationText(l.e,iso))} · ${esc(fareText(l.e,iso))}</em><em>${verificationHtml(l.e,iso)}</em></div></div>`).join('');
+  let counts=['jbl','bus','train','shinkansen','ferry','walk'].map(m=>{let n=r.legs.filter(l=>l.e.mode===m).length;return n?`<span><i style="background:${colors[m]}"></i>${n} ${labels[m]}</span>`:''}).join('');
+  return `<div class="card click ${selectedRoute===i?'selected':''}" data-route="${i}"><div class="row" style="justify-content:space-between"><b>${esc(r.labels.join(' · '))}</b><b>${esc(verifiedFareSummary(r.legs,iso))}</b></div><div class="route-key">${counts}</div><div class="note">${r.legs.length} legs · ${r.legs.filter(l=>eligible(l.e)).length} JBL buses · ${r.legs.filter(l=>other(l.e)).length} other services · ${esc(verifiedDurationSummary(r.legs,iso))}</div><div class="route-steps">${breakdown}</div>${selectedRoute===i?'<p class="route-hint">This option is highlighted on the map with a dark outline, bright transport-colored segments and numbered stops.</p><button class="primary" id="addRoute">Add to selected day</button>':''}</div>`;
+ }).join('');
+ out.querySelectorAll('[data-route]').forEach(el=>el.addEventListener('click',e=>{if(e.target.id==='addRoute'){addRoute();return}selectedRoute=+el.dataset.route;renderRoutes()}));
+ drawRoute();
+}
+function setTransportMode(mode){
+  S.transportMode=mode;
+  mapFilter=mode==='local'?'local':'all';document.querySelectorAll('[data-filter]').forEach(n=>n.classList.toggle('active',n.dataset.filter===mapFilter));
+  if(mode==='local')S.includeLocal=true;
+  $('includeLocal').checked=S.includeLocal;
+  $('includeLocal').disabled=mode==='local';
+  $('localModeFilters').hidden=mode!=='local';
+  document.querySelectorAll('[data-local-mode]').forEach(el=>el.checked=!!S.localModes[el.dataset.localMode]);
+  $('modeJbl').classList.toggle('active',mode!=='local');
+  $('modeLocal').classList.toggle('active',mode==='local');
+  $('modeExplain').textContent=mode==='local'
+    ?'JBL buses excluded. Routes use rail, metro/subway, regional & local buses, shinkansen and ferries.'
+    :'Combined planning: JBL Pass routes and local transport connections.';
+  $('pass').disabled=mode==='local';$('passType').disabled=mode==='local';
+  $('reachLegend').style.display=mode==='local'?'none':($('from').value?'flex':'none');
+  result=[];selectedRoute=0;missingLink=null;searchDiagnostic='';save();drawNetwork();if(map&&mode==='local')map.setZoom(Math.max(map.getZoom(),7));renderRoutes();renderDays();
+}
+function findRoute(){let a=$('from').value,b=$('to').value;result=[];selectedRoute=0;missingLink=null;searchDiagnostic='';if(!a||!b||a===b||!CITIES[a]||!CITIES[b]){$('routes').innerHTML='<p class="warning">Choose two valid, different stops.</p>';drawRoute();return}let paths=new Map();for(const [kind,label] of [['balanced','Balanced'],['fast','Fastest'],['cheap','Cheapest'],['few','Fewest legs']]){let r=searchRoute(a,b,kind);if(!r)continue;let k=r.legs.map(l=>l.e.id+':'+l.from).join('|');if(paths.has(k))paths.get(k).labels.push(label);else paths.set(k,{...r,labels:[label]})}result=[...paths.values()];if(!result.length){missingLink=nearestNetworkGap(a,b);if(!missingLink)searchDiagnostic='The network shows these stops are connected, but the route search could not assemble a path within its safety limits. Try enabling another transport mode.';}const preferred=$('opt').value;result.sort((a,b)=>Number(!a.labels.some(v=>v.toLowerCase().startsWith(preferred==='few'?'fewest':preferred)))-Number(!b.labels.some(v=>v.toLowerCase().startsWith(preferred==='few'?'fewest':preferred))));renderRoutes()}
+const asMinutes=t=>{if(!/^\d\d:\d\d$/.test(t||''))return null;return +t.slice(0,2)*60+ +t.slice(3,5)};
+function addRoute(){let r=result[selectedRoute];if(!r)return;let dest=S.days[S.activeDay].legs;for(const l of r.legs)dest.push({edge:l.e.id,a:l.from,b:l.to,night:false,depart:'',arrive:''});S.origin??=r.legs[0]?.from;result=[];missingLink=null;searchDiagnostic='';selectedCity=null;save();renderDays();drawRoute();$('routes').innerHTML='<p class="ok">Route added. Check the warnings and enter the actual scheduled bus times before booking.</p>'}
+function dayDate(i){if(!S.startDate)return null;let d=new Date(S.startDate+'T12:00:00');d.setDate(d.getDate()+i);return d}
+function dayISO(i){let d=dayDate(i);return d?[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'):''}
+const dateStr=d=>d?.toLocaleDateString('en-GB',{weekday:'short',month:'short',day:'numeric'})||'';
+const isBlackout=d=>{if(!d)return false;let s=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');return s>='2026-12-19'&&s<='2027-01-03'||s>='2027-04-29'&&s<='2027-05-05'||s>='2027-08-13'&&s<='2027-08-16'};
+function warnings(day,i){let issues=[],bus=day.legs.filter(l=>edges[l.edge]?.mode==='jbl'),d=dayDate(i);if(bus.length>3)issues.push('More than 3 JBL buses on this day.');if(bus.filter(l=>l.night).length>1)issues.push('More than one overnight JBL bus on this day.');if(S.passType==='weekday'&&bus.length&&d&&![1,2,3,4].includes(d.getDay()))issues.push('This pass is Mon–Thu only.');if(bus.length&&isBlackout(d))issues.push('Official 2026–27 JBL blackout date: verify current rules.');let seenDirections=new Set();for(let j=0;j<day.legs.length;j++){let l=day.legs[j],e=edges[l.edge];if(!e){issues.push('A saved leg no longer has a transport service.');continue}if(e.mode==='jbl'){let key=l.a+'|'+l.b;if(seenDirections.has(key))issues.push('Same directed JBL route booked twice on this day.');seenDirections.add(key)}if(j&&day.legs[j-1].b!==l.a)issues.push(`Disconnected route at leg ${j+1}.`);if(j&&edges[day.legs[j-1].edge]?.mode==='jbl'&&e.mode==='jbl'){let dep=asMinutes(l.depart),arr=asMinutes(day.legs[j-1].arrive);if(dep!=null&&arr!=null){if(dep<arr)dep+=1440;if(dep-arr<60)issues.push(`Leg ${j+1}: less than 60 minutes between JBL buses.`)}else issues.push(`Leg ${j+1}: bus-to-bus connection time not yet verified.`)}if(e.mode==='jbl'&&!l.depart)issues.push('JBL departure times not entered; scheduling cannot be validated.')}return [...new Set(issues)]}
+function renderDays(){
+ const out=$('days');S.activeDay=Math.min(S.activeDay,S.days.length-1);
+ out.innerHTML=S.days.map((day,i)=>{
+  const iso=dayISO(i)||planISO(),b=day.legs.filter(l=>edges[l.edge]?.mode==='jbl'),issues=warnings(day,i),billable=day.legs.filter(l=>edges[l.edge]&&!['jbl','walk'].includes(edges[l.edge].mode)),known=billable.map(l=>verifiedFare(edges[l.edge],iso)).filter(Boolean),missingFares=billable.length-known.length,sum=known.reduce((n,v)=>n+v.value,0),durKnown=day.legs.filter(l=>edges[l.edge]&&verifiedDuration(edges[l.edge],iso)).length,localLegs=day.legs.filter(l=>edges[l.edge]&&edges[l.edge].mode!=='jbl').length;
+  return `<div class="day ${i===S.activeDay?'current':''}" data-day="${i}"><div class="dayhead"><strong data-activate="${i}">Day ${i+1} ${dateStr(dayDate(i))?`<small>· ${esc(dateStr(dayDate(i)))}</small>`:''}</strong><span class="chip ${b.length>3?'bus':''}">${b.length}/3 JBL</span><button data-remove-day="${i}" title="Remove day">×</button></div>${day.legs.length?day.legs.map((l,j)=>{let e=edges[l.edge];if(!e)return'';return `<div class="legrow"><div class="legtext"><b>${esc(CITIES[l.a]?.name||l.a)} → ${esc(CITIES[l.b]?.name||l.b)}</b><br><span class="chip ${e.mode==='jbl'?'bus':'local'}">${esc(e.mode)}</span> <span class="muted">${esc(e.name)} · ${esc(durationText(e,iso))} · ${esc(fareText(e,iso))}</span><div class="note">${verificationHtml(e,iso)}</div><div class="legtime"><label>Departs<br><input type="time" value="${esc(l.depart||'')}" data-field="depart" data-di="${i}" data-li="${j}"></label><label>Arrives<br><input type="time" value="${esc(l.arrive||'')}" data-field="arrive" data-di="${i}" data-li="${j}"></label>${e.mode==='jbl'?`<label><input type="checkbox" data-field="night" data-di="${i}" data-li="${j}" ${l.night?'checked':''}> Overnight</label>`:''}</div></div><button data-remove-leg="${i},${j}" aria-label="Remove leg">×</button></div>`}).join(''):'<div class="note">No journeys yet. Select a route above.</div>'}<textarea data-notes="${i}" placeholder="Accommodation, sights, booking refs, transfer details…">${esc(day.notes||'')}</textarea><div class="note">${missingFares?`Published fare subtotal ${money(sum)} · ${missingFares} fare${missingFares===1?'':'s'} not verified`:`Published fare total ${money(sum)}`} · ${durKnown}/${localLegs} local durations published</div>${issues.map(x=>`<div class="warning">⚠ ${esc(x)}</div>`).join('')}</div>`;
+ }).join('');
+ out.querySelectorAll('[data-activate]').forEach(el=>el.onclick=()=>{S.activeDay=+el.dataset.activate;save();$('from').value=current();renderDays();drawRoute()});
+ out.querySelectorAll('[data-remove-day]').forEach(el=>el.onclick=()=>{if(S.days.length===1){S.days=[{notes:'',legs:[]}]}else S.days.splice(+el.dataset.removeDay,1);save();renderDays();drawRoute()});
+ out.querySelectorAll('[data-remove-leg]').forEach(el=>el.onclick=()=>{let [i,j]=el.dataset.removeLeg.split(',').map(Number);S.days[i].legs.splice(j,1);save();renderDays();drawRoute()});
+ out.querySelectorAll('[data-field]').forEach(el=>el.onchange=()=>{let l=S.days[+el.dataset.di].legs[+el.dataset.li];l[el.dataset.field]=el.type==='checkbox'?el.checked:el.value;save();renderDays()});
+ out.querySelectorAll('[data-notes]').forEach(el=>el.oninput=()=>{S.days[+el.dataset.notes].notes=el.value;save()});
+ const tripItems=S.days.flatMap((d,i)=>d.legs.map(l=>({leg:l,iso:dayISO(i)||planISO()}))).filter(x=>edges[x.leg.edge]),flat=tripItems.map(x=>x.leg),allBillable=tripItems.filter(x=>!['jbl','walk'].includes(edges[x.leg.edge].mode)),knownFare=allBillable.map(x=>verifiedFare(edges[x.leg.edge],x.iso)).filter(Boolean).reduce((n,v)=>n+v.value,0),missing=allBillable.filter(x=>!verifiedFare(edges[x.leg.edge],x.iso)).length,used=S.days.filter(d=>d.legs.some(l=>edges[l.edge]?.mode==='jbl')).length,buses=flat.filter(l=>edges[l.edge]?.mode==='jbl').length,errors=S.days.reduce((n,d,i)=>n+warnings(d,i).length,0);
+ let passWindow='';if(S.purchaseDate){let p=new Date(S.purchaseDate+'T12:00:00');let end=new Date(p);const targetMonth=end.getMonth()+1;end.setDate(1);end.setMonth(targetMonth);const lastDay=new Date(end.getFullYear(),end.getMonth()+1,0).getDate();end.setDate(Math.min(p.getDate(),lastDay));if(S.days.some((d,i)=>d.legs.some(l=>edges[l.edge]?.mode==='jbl')&&dayDate(i)&&!(dayDate(i)>=p&&dayDate(i)<end)))passWindow='<div class="warning">Some pass days fall outside one month from the entered purchase date.</div>'}
+ $('summary').innerHTML=`<div class="card"><b>Trip summary</b><div class="stat"><span class="chip">${used}/${S.pass} pass days</span><span class="chip">${buses} JBL buses</span><span class="chip">Published fare subtotal ${money(knownFare)}${missing?` · ${missing} unverified`:''}</span></div>${used>S.pass?'<div class="warning">More JBL travel days than the pass covers.</div>':''}${passWindow}${errors?`<div class="warning">${errors} scheduling / eligibility checks require attention.</div>`:'<div class="ok">No detected JBL eligibility warnings. Local fares and durations are shown only where a published source is linked.</div>'}<p class="note">Prices exclude the JBL Pass purchase cost. Internal estimated values remain hidden and are used only for route ranking where published data is unavailable.</p></div>`;
+ renderOperatorAudit();
+}
+
+function renderOperatorAudit(){
+ const host=$('operatorDataAudit');if(!host)return;const iso=planISO(),types=['train','shinkansen','bus','ferry','walk','jbl'];
+ const lines=types.map(mode=>{const list=edges.filter(e=>e.mode===mode),paid=list.filter(e=>!['walk','jbl'].includes(e.mode)),fares=paid.filter(e=>verifiedFare(e,iso)).length,times=paid.filter(e=>verifiedDuration(e,iso)).length,both=paid.filter(e=>verifiedFare(e,iso)&&verifiedDuration(e,iso)).length;return `<tr><td>${mode}</td><td>${list.length}</td><td>${mode==='walk'||mode==='jbl'?'—':fares}</td><td>${mode==='walk'||mode==='jbl'?'—':times}</td><td>${mode==='walk'||mode==='jbl'?'—':both}</td></tr>`}).join('');
+ const paid=edges.filter(e=>!['walk','jbl'].includes(e.mode)),f=paid.filter(e=>verifiedFare(e,iso)).length,t=paid.filter(e=>verifiedDuration(e,iso)).length,b=paid.filter(e=>verifiedFare(e,iso)&&verifiedDuration(e,iso)).length;
+ host.innerHTML=`<p><b>Operator-data audit for ${iso}</b> (adult one-way passenger fares; current selected itinerary date)</p><div class="table-wrap"><table class="audit-table"><thead><tr><th>Mode</th><th>Edges</th><th>Fare verified</th><th>Duration verified</th><th>Both</th></tr></thead><tbody>${lines}</tbody></table></div><p><b>Local paid edges:</b> ${paid.length}. <b>Fare data:</b> ${f}/${paid.length}. <b>Duration data:</b> ${t}/${paid.length}. <b>Both:</b> ${b}/${paid.length}.</p><p>Unverified numeric estimates are retained internally only for provisional route ranking; they are not shown as fares or journey times. A published timetable sample does not guarantee the same duration for every departure. Where fares vary by online availability or sailing-date period, route-cost comparisons use the lowest published adult one-way fare in the standard passenger class (for example, non-reserved rail, Economy, Tourist, 2nd Class or foot passenger). Actual booking prices can be higher; check the linked operator tariff and date-specific availability before purchase.</p>`;
+}
+
+// Tile providers have independent rate limits. The public OSM tile server is intentionally NOT used.
+const OFFLINE_COAST=[[140.35,41.25,140.65,41.2,140.75,40.85,141.1,40.9,141.15,41.2,140.95,41.28,140.9,41.5,141.45,41.42,141.4,41.0,141.5,40.6,141.7,40.3,141.85,39.95,142.07,39.65,141.9,39.27,141.6,38.9,141.55,38.45,141.3,38.4,141.0,38.25,140.95,37.8,141.0,37.4,140.95,36.9,140.65,36.5,140.6,36.2,140.85,35.7,140.4,35.4,140.0,35.0,139.88,34.9,139.85,35.05,139.8,35.25,139.95,35.45,139.8,35.62,139.65,35.45,139.65,35.3,139.62,35.13,139.4,35.25,139.15,35.25,139.1,35.0,138.95,34.75,138.85,34.6,138.75,34.75,138.8,35.1,138.5,35.0,138.3,34.85,138.2,34.65,137.8,34.65,137.3,34.68,137.0,34.6,136.95,34.8,136.85,35.05,136.65,34.85,136.55,34.7,136.7,34.5,136.9,34.28,136.5,34.25,136.2,34.1,135.95,33.8,135.77,33.45,135.4,33.65,135.15,33.9,135.1,34.2,135.3,34.4,135.4,34.6,135.2,34.7,134.7,34.72,134.2,34.7,133.9,34.5,133.4,34.4,132.9,34.3,132.5,34.25,132.2,34.0,131.8,33.95,131.3,33.95,130.95,33.95,130.95,34.3,131.2,34.45,131.45,34.45,131.9,34.7,132.2,34.95,132.6,35.4,133.25,35.55,133.8,35.5,134.25,35.55,134.8,35.65,135.25,35.78,135.7,35.52,136.05,35.65,136.15,36.0,136.25,36.3,136.6,36.6,136.75,37.05,136.9,37.4,137.35,37.45,137.2,37.15,137.0,36.95,137.2,36.75,137.6,36.9,138.0,37.05,138.25,37.17,138.55,37.42,138.9,37.8,139.1,37.95,139.5,38.2,139.65,38.6,139.85,38.95,140.05,39.3,139.9,39.75,139.7,39.95,140.0,40.2,139.95,40.5,140.0,40.65,140.2,40.9],[140.1,41.4,140.7,41.77,140.6,42.1,140.95,42.3,141.6,42.63,142.5,42.2,143.25,41.93,143.4,42.5,144.38,42.98,145.0,43.25,145.58,43.3,145.82,43.37,145.5,43.6,145.2,44.0,145.33,44.35,144.9,44.0,144.3,44.0,143.35,44.35,142.6,44.9,141.95,45.52,141.65,45.4,141.75,44.7,141.6,43.95,141.4,43.7,141.3,43.25,141.0,43.2,140.35,43.35,140.0,43.0,139.85,42.45,140.05,41.9],[130.95,33.9,131.4,33.65,131.7,33.65,131.6,33.25,131.9,33.2,131.75,32.8,131.7,32.4,131.45,31.9,131.35,31.4,131.05,31.35,130.65,31.0,130.7,31.3,130.65,31.6,130.5,31.55,130.2,31.15,130.2,31.5,130.35,31.9,130.2,32.4,130.55,32.5,130.4,32.7,129.75,32.65,129.75,32.95,129.65,33.2,129.95,33.5,130.3,33.6,130.8,33.9],[134.65,34.2,134.0,34.35,133.5,34.05,133.0,34.1,132.7,33.9,132.0,33.35,132.5,33.2,133.0,32.72,133.3,33.4,133.55,33.5,134.18,33.25,134.65,33.85],[138.2,38.3,138.5,38.3,138.55,38.05,138.3,37.8,138.2,38.0],[134.9,34.6,135.05,34.45,134.95,34.2,134.75,34.3,134.8,34.5]];
+const MAP_BASES=[
+ {label:'Terrain',url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',attr:'Tiles &copy; Esri and its data providers',max:18},
+ {label:'Outline',url:null,attr:'Approximate coastline outline from embedded coordinates',max:18}
+];
+let baseLayer=null,coastLayer=null,mapBaseIndex=0,mapSwitchSerial=0;
+function passReachability(start){
+ const dist={};if(!start||!CITIES[start])return dist;
+ const queue=[start],seen=new Set([start]);dist[start]=0;
+ for(let i=0;i<queue.length;i++){
+  const u=queue[i];for(const e of graph[u]||[]){if(e.mode!=='jbl')continue;const v=e.a===u?e.b:e.a;if(!seen.has(v)){seen.add(v);dist[v]=dist[u]+1;queue.push(v)}}
+ }
+ return dist;
+}
+function updateReach(){startFocus=$('from')?.value||null;reachDist=passReachability(startFocus);const n=$('reachLegend');if(n){n.style.display=startFocus?'flex':'none';if(startFocus)n.title='JBL buses only, excluding local transport. 1 bus = direct; 2 buses = one transfer; 3 buses = two transfers.';}}
+function clearStart(){
+ S.origin=null;selectedCity=null;startFocus=null;result=[];selectedRoute=0;missingLink=null;searchDiagnostic='';
+ $('from').value='';$('to').value='';$('search').value='';save();updateReach();renderRoutes();drawNetwork();
+}
+function clearSelection(){
+ selectedCity=null;result=[];selectedRoute=0;missingLink=null;searchDiagnostic='';
+ $('to').value='';$('search').value='';
+ renderRoutes();drawNetwork();
+}
+function selectCityOnMap(id){
+ const from=$('from').value;
+ // A repeated click on the selected starting city really clears the start.
+ if(id===from){clearStart();return}
+ if(selectedCity===id){clearSelection();return}
+ if(!from){
+  selectedCity=id;S.origin=id;$('from').value=id;save();updateReach();result=[];renderRoutes();drawNetwork();return;
+ }
+ selectedCity=id;$('to').value=id;findRoute();drawNetwork();
+}
+function gridCoords(){
+ if(!map||!gridLayer)return;
+ gridLayer.clearLayers();
+ if(MAP_BASES[mapBaseIndex].label!=='Outline')return;
+ const z=map.getZoom(),bounds=map.getBounds();
+ const step=z>=9?.25:z>=7?.5:z>=5?1:2;
+ const lim={south:Math.max(23,Math.floor(bounds.getSouth()/step)*step),
+ north:Math.min(47,Math.ceil(bounds.getNorth()/step)*step),
+ west:Math.max(122,Math.floor(bounds.getWest()/step)*step),
+ east:Math.min(149,Math.ceil(bounds.getEast()/step)*step)};
+ if(lim.north<=lim.south||lim.east<=lim.west)return;
+ const dark=document.documentElement.getAttribute('data-theme')==='dark';
+ const color=dark?'#7192a4':'#9cb7c4';
+ const style={color,weight:.8,opacity:.50,interactive:false};
+ const labelStyle='font:600 11px system-ui,sans-serif;color:'+(dark?'#c1d7e2':'#436478')+';text-shadow:0 1px 3px '+(dark?'#10212a':'#eaf4f7')+';white-space:nowrap;';
+ const label=(pos,text)=>L.marker(pos,{interactive:false,keyboard:false,icon:L.divIcon({className:'',html:'<div style="'+labelStyle+'">'+text+'</div>',iconSize:[55,16],iconAnchor:[0,0]})}).addTo(gridLayer);
+ for(let lat=Math.ceil(lim.south/step)*step;lat<=lim.north+.0001;lat+=step){
+  lat=Math.round(lat*10000)/10000;
+  L.polyline([[lat,lim.west],[lat,lim.east]],style).addTo(gridLayer);
+  label([lat,lim.west+.08],lat.toFixed(step<1?1:0)+'°N');
+ }
+ for(let lng=Math.ceil(lim.west/step)*step;lng<=lim.east+.0001;lng+=step){
+  lng=Math.round(lng*10000)/10000;
+  L.polyline([[lim.south,lng],[lim.north,lng]],style).addTo(gridLayer);
+  label([lim.north-.12,lng+.07],lng.toFixed(step<1?1:0)+'°E');
+ }
+}
+function showMapBackground(index){
+ if(!map)return;
+ mapBaseIndex=index;const serial=++mapSwitchSerial;
+ if(baseLayer){map.removeLayer(baseLayer);baseLayer=null}
+ if(coastLayer){map.removeLayer(coastLayer);coastLayer=null}
+ const base=MAP_BASES[index];$('mapStyle').textContent='Map: '+base.label;
+ if(!base.url){
+   document.getElementById('map').style.background=getComputedStyle(document.documentElement).getPropertyValue('--outlineSea').trim();
+   coastLayer=L.layerGroup();
+   OFFLINE_COAST.forEach(poly=>{let pts=[];for(let i=0;i<poly.length;i+=2)pts.push([poly[i+1],poly[i]]);
+      L.polygon(pts,{stroke:true,color:getComputedStyle(document.documentElement).getPropertyValue('--outlineCoast').trim(),weight:1.2,fill:true,fillColor:getComputedStyle(document.documentElement).getPropertyValue('--outlineLand').trim(),fillOpacity:1,interactive:false}).addTo(coastLayer)});
+   coastLayer.addTo(map);coastLayer.bringToBack();gridCoords();
+   $('mapError').style.display='none';return;
+ }
+ document.getElementById('map').style.background=getComputedStyle(document.documentElement).getPropertyValue('--mapbg').trim();if(gridLayer)gridLayer.clearLayers();
+ let err=0,success=false;
+ const layer=L.tileLayer(base.url,{maxZoom:base.max,attribution:base.attr,crossOrigin:true,updateWhenIdle:true});
+ layer.on('tileload',()=>{if(serial!==mapSwitchSerial)return;success=true;err=0;$('mapError').style.display='none'});
+ layer.on('tileerror',()=>{if(serial!==mapSwitchSerial)return;if(++err>=3&&!success){$('mapError').style.display='block';showMapBackground(Math.min(index+1,MAP_BASES.length-1))}});
+ baseLayer=layer;layer.addTo(map);layer.bringToBack();
+}
+function initMap(){if(!window.L){$('mapError').style.display='block';return}
+ map=L.map('map',{preferCanvas:true,zoomSnap:.5}).setView([36.9,137.4],5.5);gridLayer=L.layerGroup().addTo(map);
+ showMapBackground(0);
+ routeLayer=L.layerGroup().addTo(map);networkLayer=L.layerGroup().addTo(map);stopLayer=L.layerGroup().addTo(map);
+ map.on('zoomend',()=>{drawNetwork();gridCoords()});map.on('moveend',gridCoords);map.on('click',()=>{if(selectedCity||result.length)clearSelection()});drawNetwork();
+ $('mapStyle').onclick=()=>showMapBackground((mapBaseIndex+1)%MAP_BASES.length)
+}
+const colors={jbl:'#e03b88',train:'#2776c6',shinkansen:'#e1a32b',bus:'#a978cd',ferry:'#119bb4',walk:'#78838c'};
+// Geometries are cached by directed endpoints and mode, not by itinerary selection.
+const GEO_CACHE=new Map(),GEO_PENDING=new Map();
+let geoRun=0;
+const coord=id=>[CITIES[id].lat,CITIES[id].lng];
+const isRoad=e=>e.mode==='jbl'||e.mode==='bus';
+const isRail=e=>e.mode==='train'||e.mode==='shinkansen';
+const kmBetween=(a,b)=>{const r=Math.PI/180,dlat=(b[0]-a[0])*r,dlng=(b[1]-a[1])*r;return 6371*2*Math.asin(Math.min(1,Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dlng/2)**2)))};
+// Include service/corridor name: parallel operators can use different roads or tracks.
+const geoKey=(e,a,b)=>e.mode+':'+e.name+':'+[a,b].sort().join('|');
+const reverseIf=(pts,e,a)=>e.a===a?pts:pts.slice().reverse();
+const clampLon=(lng)=>Math.max(122,Math.min(150,lng));
+function corridorNodes(e,a,b){
+ const out=[a,b];
+ for(const [mode,name,ids] of CORRIDORS){
+  if(mode!==e.mode||name!==e.name)continue;
+  const i=ids.indexOf(a),j=ids.indexOf(b);
+  if(i<0||j<0)continue;
+  return ids.slice(Math.min(i,j),Math.max(i,j)+1).map(id=>coord(id)).filter(Boolean).map((_,k,ar)=>i<=j?ar[k]:ar[ar.length-1-k]);
+ }
+ return out.map(coord);
+}
+function distanceToSegment(P,A,B){let dx=B[1]-A[1],dy=B[0]-A[0];let t=((P[1]-A[1])*dx+(P[0]-A[0])*dy)/(dx*dx+dy*dy||1);t=Math.max(0,Math.min(1,t));return Math.hypot(P[0]-A[0]-t*dy,P[1]-A[1]-t*dx)}
+function snappedCorridor(e,a,b){
+ const known=corridorNodes(e,a,b);
+ if(known.length>2)return known;
+ const A=coord(a),B=coord(b),D=kmBetween(A,B);
+ if(isRail(e)&&D>75){
+  let mid=Object.values(CITIES).filter(n=>n.id!==a&&n.id!==b&&distanceToSegment([n.lat,n.lng],A,B)<Math.min(.28,D/440)).map(n=>({id:n.id,p:[n.lat,n.lng],t:((n.lng-A[1])*(B[1]-A[1])+(n.lat-A[0])*(B[0]-A[0]))/((B[1]-A[1])**2+(B[0]-A[0])**2||1)})).filter(n=>n.t>.1&&n.t<.9).sort((x,y)=>x.t-y.t);
+  if(mid.length>7)mid=mid.filter((_,i)=>i%Math.ceil(mid.length/7)===0);
+  if(mid.length)return [A,...mid.map(n=>n.p),B];
+ }
+ // Fallbacks use a visibly curved illustrative corridor, never an implied exact track/road.
+ if(D<6)return [A,B];
+ const dLat=B[0]-A[0],dLng=B[1]-A[1];
+ const sign=(a.length+b.length+e.name.length)%2?1:-1;
+ const crossKm=Math.min(16,Math.max(1.1,D*.065));
+ const length=Math.hypot(dLat,dLng)||1;
+ const offsetLat=-(dLng*Math.cos((A[0]+B[0])/2*Math.PI/180))/length*crossKm/111*sign;
+ const offsetLng=dLat/length*crossKm/(111*Math.cos((A[0]+B[0])/2*Math.PI/180))*sign;
+ return [A,[A[0]+dLat*.28+offsetLat*.8,A[1]+dLng*.28+offsetLng*.8],[A[0]+dLat*.65+offsetLat,A[1]+dLng*.65+offsetLng],B];
+}
+// Island polygons are intentionally schematic, as in the original prototype.
+const WATER_POLYS=OFFLINE_COAST.map(p=>{const q=[];for(let i=0;i<p.length;i+=2)q.push([p[i],p[i+1]]);return q});
+function inPolygon(lng,lat,p){let yes=false;for(let i=0,j=p.length-1;i<p.length;j=i++){let a=p[i],b=p[j];if((a[1]>lat)!==(b[1]>lat)&&lng<(b[0]-a[0])*(lat-a[1])/(b[1]-a[1])+a[0])yes=!yes}return yes}
+function onLand(lat,lng){return WATER_POLYS.some(p=>inPolygon(lng,lat,p))}
+function seaPath(a,b){
+ const A=coord(a),B=coord(b),step=.18;
+ const minLat=Math.max(21,Math.min(A[0],B[0])-2),maxLat=Math.min(47,Math.max(A[0],B[0])+2);
+ const minLng=Math.max(119,Math.min(A[1],B[1])-2),maxLng=Math.min(150,Math.max(A[1],B[1])+2);
+ const H=Math.ceil((maxLat-minLat)/step)+1,W=Math.ceil((maxLng-minLng)/step)+1;
+ if(H*W>26000)return [A,B];
+ const cell=(id)=>[minLat+Math.floor(id/W)*step,minLng+(id%W)*step];
+ const inside=(r,c)=>r>=0&&c>=0&&r<H&&c<W;
+ const blocked=new Uint8Array(W*H);for(let r=0;r<H;r++)for(let c=0;c<W;c++)blocked[r*W+c]=onLand(minLat+r*step,minLng+c*step)?1:0;
+ const nearest=P=>{const r=Math.max(0,Math.min(H-1,Math.round((P[0]-minLat)/step))),c=Math.max(0,Math.min(W-1,Math.round((P[1]-minLng)/step)));if(!blocked[r*W+c])return r*W+c;for(let rad=1;rad<=14;rad++){let best=-1,bv=Infinity;for(let dr=-rad;dr<=rad;dr++)for(let dc=-rad;dc<=rad;dc++){if(Math.abs(dr)!==rad&&Math.abs(dc)!==rad)continue;const rr=r+dr,cc=c+dc;if(!inside(rr,cc)||blocked[rr*W+cc])continue;const v=Math.hypot(dr,dc);if(v<bv){best=rr*W+cc;bv=v}}if(best>=0)return best}return -1};
+ const first=nearest(A),last=nearest(B);if(first<0||last<0)return [A,B];
+ const g=new Float64Array(W*H).fill(Infinity),prev=new Int32Array(W*H).fill(-1),closed=new Uint8Array(W*H);
+ const h=id=>{const a=cell(id),b=cell(last),factor=Math.cos(((a[0]+b[0])/2)*Math.PI/180);return Math.hypot((a[0]-b[0]),(a[1]-b[1])*factor)};
+ let heap=[];const push=(n,k)=>{heap.push([n,k]);let i=heap.length-1;while(i){let j=(i-1)>>1;if(heap[j][1]<=k)break;heap[i]=heap[j];i=j}heap[i]=[n,k]};
+ const pop=()=>{let root=heap[0],lastOne=heap.pop();if(heap.length){let i=0;while(true){let l=i*2+1,r=l+1;if(l>=heap.length)break;let child=r<heap.length&&heap[r][1]<heap[l][1]?r:l;if(heap[child][1]>=lastOne[1])break;heap[i]=heap[child];i=child}heap[i]=lastOne}return root};
+ g[first]=0;push(first,h(first));const dirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[-1,1],[1,-1],[1,1]];
+ let iterations=0;
+ while(heap.length&&iterations++<W*H*3){const [v]=pop();if(closed[v])continue;closed[v]=1;if(v===last)break;const row=Math.floor(v/W),col=v%W;
+ for(const [dr,dc] of dirs){const rr=row+dr,cc=col+dc;if(!inside(rr,cc))continue;const nxt=rr*W+cc;if(blocked[nxt]||closed[nxt])continue;if(dr&&dc&&(blocked[row*W+cc]||blocked[rr*W+col]))continue;const cost=Math.hypot(dr,dc*Math.cos((minLat+rr*step)*Math.PI/180));const ng=g[v]+cost;if(ng<g[nxt]){g[nxt]=ng;prev[nxt]=v;push(nxt,ng+h(nxt))}}}
+ if(first!==last&&prev[last]<0)return [A,B];
+ let ids=[last],v=last;for(let i=0;i<W*H&&v!==first;i++){v=prev[v];if(v<0)break;ids.push(v)}ids.reverse();
+ const pts=[A,...ids.map(cell),B];
+ // Remove redundant co-linear grid vertices, while keeping land-free movement.
+ const result=[pts[0]];for(let i=1;i<pts.length-1;i++){const p=pts[i],before=result[result.length-1],after=pts[i+1];const v1=[p[0]-before[0],p[1]-before[1]],v2=[after[0]-p[0],after[1]-p[1]];if(Math.abs(v1[0]*v2[1]-v1[1]*v2[0])<.006)continue;result.push(p)}result.push(B);return result;
+}
+function initialGeometry(e,a,b){
+ const k=geoKey(e,a,b),cached=GEO_CACHE.get(k);
+ if(cached)return reverseIf(cached.coords,e,a);
+ // Keep this fallback provisional so later OSM matching can replace it with real ferry geometry.
+ if(e.mode==='ferry')return reverseIf(seaPath(e.a,e.b),e,a);
+ return snappedCorridor(e,a,b);
+}
+let requestCount=0,lastRoadRequest=0;let bgRequests=0,bgTimer=null,bgBusy=false;const BG_LOOKUP_MAX=20;
+async function fetchRoad(e){
+ // OSRM's car profile traces a drivable OSM road path for a bus corridor;
+ // it does not claim to reproduce the operator's exact bus course.
+ if(requestCount>=28)return null;requestCount++;
+ const A=CITIES[e.a],B=CITIES[e.b];
+ const url=`https://routing.openstreetmap.de/routed-car/route/v1/driving/${A.lng},${A.lat};${B.lng},${B.lat}?overview=full&geometries=geojson&steps=false`;
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),14000);
+ try{const res=await fetch(url,{signal:controller.signal});if(!res.ok)throw Error('road geometry unavailable');const json=await res.json();const coords=json.routes?.[0]?.geometry?.coordinates;if(!coords||coords.length<2||coords.length>20000)return null;const pts=coords.map(c=>[c[1],c[0]]);const km=kmBetween(coord(e.a),coord(e.b));if(json.routes[0].distance/1000>Math.max(100,km*4.2))return null;return{coords:pts,quality:'drivable road network (OSM/OSRM; exact operator bus course not verified)'} }catch{return null}finally{clearTimeout(timeout)}
+}
+function sampleLine(points,maxKm){
+ const out=[];
+ for(let i=1;i<points.length;i++){
+  const A=points[i-1],B=points[i],d=kmBetween(A,B),n=Math.max(1,Math.ceil(d/maxKm));
+  for(let j=0;j<n;j++){const t=j/n;out.push([A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t])}
+ }
+ if(points.length)out.push(points[points.length-1]);
+ return out.filter((p,i)=>!i||kmBetween(p,out[i-1])>.15);
+}
+function overpassAroundQuery(tagFilter,points,radiusKm,timeoutSec=25){
+ const clauses=points.map(p=>`way${tagFilter}(around:${Math.round(radiusKm*1000)},${p[0].toFixed(5)},${p[1].toFixed(5)});`).join('');
+ return `[out:json][timeout:${timeoutSec}];(${clauses});out geom;`;
+}
+async function fetchNetworkWays(query,maxElements=10000,timeoutMs=26000){
+ const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),timeoutMs);
+ try{
+  let lastError=null;
+  for(const endpoint of ['https://overpass.kumi.systems/api/interpreter','https://overpass-api.de/api/interpreter']){
+   try{
+    const resp=await fetch(endpoint,{method:'POST',body:'data='+encodeURIComponent(query),headers:{'Content-Type':'application/x-www-form-urlencoded'},signal:controller.signal});
+    if(!resp.ok)throw Error('Overpass '+resp.status);
+    const data=await resp.json();if(!Array.isArray(data.elements)||data.elements.length>maxElements)throw Error('network geometry response too large');
+    return data.elements;
+   }catch(err){lastError=err;if(controller.signal.aborted)break;}
+  }
+  throw lastError||Error('network geometry unavailable');
+ }finally{clearTimeout(timeout)}
+}
+function pathOnWays(elements,A,B,{maxSnapKm=5.5,maxRouteFactor=5,maxRouteExtraKm=35,maxSegmentKm=4,quality='OSM mapped network'}={}){
+ const positions=new Map(),graph=new Map(),key=p=>p.lat.toFixed(5)+','+p.lon.toFixed(5);
+ for(const way of elements){
+  const coords=way.geometry;if(!coords||coords.length<2)continue;
+  for(let i=1;i<coords.length;i++){
+   const p=coords[i-1],q=coords[i],a=key(p),b=key(q),d=kmBetween([p.lat,p.lon],[q.lat,q.lon]);
+   if(d>maxSegmentKm)continue;positions.set(a,[p.lat,p.lon]);positions.set(b,[q.lat,q.lon]);
+   if(!graph.has(a))graph.set(a,[]);if(!graph.has(b))graph.set(b,[]);graph.get(a).push([b,d]);graph.get(b).push([a,d]);
+  }
+ }
+ if(graph.size>150000||graph.size<2)return null;
+ const nearest=P=>{let best=null,d=Infinity;for(const [key,pos] of positions){const v=kmBetween(P,pos);if(v<d){d=v;best=key}}return d<=maxSnapKm?best:null};
+ const start=nearest(A),end=nearest(B);if(!start||!end)return null;
+ const d=new Map([[start,0]]),previous=new Map(),visited=new Set(),heap=[];
+ const push=(node,score)=>{heap.push([node,score]);let i=heap.length-1;while(i){let j=(i-1)>>1;if(heap[j][1]<=score)break;heap[i]=heap[j];i=j}heap[i]=[node,score]};
+ const pop=()=>{const a=heap[0],last=heap.pop();if(heap.length){let i=0;while(true){let l=2*i+1,r=l+1;if(l>=heap.length)break;let child=r<heap.length&&heap[r][1]<heap[l][1]?r:l;if(heap[child][1]>=last[1])break;heap[i]=heap[child];i=child}heap[i]=last}return a};
+ push(start,0);let loops=0;while(heap.length&&loops++<160000){const [u]=pop();if(visited.has(u))continue;visited.add(u);if(u===end)break;for(const [v,cost] of graph.get(u)||[]){const nd=(d.get(u)??Infinity)+cost;if(nd<(d.get(v)??Infinity)){d.set(v,nd);previous.set(v,u);push(v,nd)}}}
+ if(!d.has(end))return null;
+ const route=[];let cur=end;for(let i=0;i<160000;i++){const pos=positions.get(cur);if(!pos)return null;route.push(pos);if(cur===start)break;cur=previous.get(cur);if(!cur)return null;}route.reverse();
+ if(route.length<2||route.length>24000)return null;
+ const direct=kmBetween(A,B),routeKm=d.get(end);if(routeKm>Math.max(direct*maxRouteFactor,direct+maxRouteExtraKm))return null;
+ return{coords:[A,...route,B],quality};
+}
+async function fetchRail(e){
+ const A=coord(e.a),B=coord(e.b),dist=kmBetween(A,B);if(dist<.3||dist>260)return null;
+ // Sample along the named regional corridor so longer northern intercity segments can be matched too.
+ const corridor=corridorNodes(e,e.a,e.b),samples=sampleLine(corridor,dist>48?8:5);
+ const radius=dist>100?15:dist>48?11:7;
+ const points=samples.length>40?samples.filter((_,i)=>i%(Math.ceil(samples.length/40))===0):samples;
+ const query=overpassAroundQuery('["railway"~"^(rail|light_rail|subway|monorail|narrow_gauge)$"]',points,radius,26);
+ try{
+  const elements=await fetchNetworkWays(query,12000,29000);
+  return pathOnWays(elements,A,B,{maxSnapKm:4.5,maxRouteFactor:5.5,maxRouteExtraKm:55,maxSegmentKm:12,quality:'mapped railway track geometry (OpenStreetMap; service not verified)'});
+ }catch{return null}
+}
+async function fetchFerry(e){
+ const A=coord(e.a),B=coord(e.b),dist=kmBetween(A,B);if(dist<.5||dist>1500)return null;
+ // Ferry legs are matched against OSM route=ferry ways sampled along the sea corridor.
+ const sea=seaPath(e.a,e.b),samples=sampleLine(sea,dist>500?28:dist>150?18:9);
+ const points=samples.length>48?samples.filter((_,i)=>i%(Math.ceil(samples.length/48))===0):samples;
+ const query=overpassAroundQuery('["route"="ferry"]',points,dist>500?22:16,28);
+ try{
+  const elements=await fetchNetworkWays(query,10000,31000);
+  return pathOnWays(elements,A,B,{maxSnapKm:28,maxRouteFactor:5.5,maxRouteExtraKm:180,maxSegmentKm:1000,quality:'mapped ferry route geometry (OpenStreetMap; sailing and timetable not verified)'});
+ }catch{return null}
+}
+function geoStatus(text){const n=$('geometryStatus');if(n)n.textContent=text}
+async function refineSelected(){
+ const r=result[selectedRoute];const serial=++geoRun;if(!r){geoStatus('no route selected');return}
+ const jobs=[];for(const l of r.legs){const e=l.e,k=geoKey(e,e.a,e.b);if(GEO_CACHE.has(k)||GEO_PENDING.has(k))continue;
+ if(!isRoad(e)&&!isRail(e)&&e.mode!=='ferry')continue;
+ jobs.push({e,k})}
+ geoStatus(jobs.length?'matching roads, railway tracks and ferry routes…':'available mapped paths / approximate fallbacks');
+ // Sequential requests respect the limited capacity of community-run routing APIs.
+ for(const {e,k} of jobs){
+  if(serial!==geoRun)return;
+  const lookup=isRoad(e)?fetchRoad(e):isRail(e)?fetchRail(e):fetchFerry(e);
+  const job=lookup.then(found=>{if(found)GEO_CACHE.set(k,found);else GEO_CACHE.set(k,{coords:e.mode==='ferry'?seaPath(e.a,e.b):snappedCorridor(e,e.a,e.b),quality:e.mode==='ferry'?'approximate sea corridor (no mapped OSM ferry way found)':isRail(e)?'approximate rail corridor (OSM track lookup unavailable)':'approximate road corridor (OSRM lookup unavailable)'});}).finally(()=>GEO_PENDING.delete(k));
+  GEO_PENDING.set(k,job);
+  try{await job}catch{}if(serial!==geoRun)return;drawRoute(false)
+ }
+ if(serial===geoRun){geoStatus('mapped paths used where available · otherwise clearly marked approximate');drawRoute(false)}
+}
+function scheduleBackgroundGeometry(){
+ if(!map||bgTimer||bgBusy||bgRequests>=BG_LOOKUP_MAX||result.length||map.getZoom()<7)return;
+ bgTimer=setTimeout(async()=>{
+  bgTimer=null;if(!map||result.length||bgBusy||map.getZoom()<7)return;
+  const box=map.getBounds().pad(.12),candidate=edges.filter(e=>{
+   if(!isRoad(e)&&!isRail(e)&&e.mode!=='ferry')return false;
+   if(!edgeEnabled(e))return false;
+   if(mapFilter==='jbl'&&e.mode!=='jbl'||mapFilter==='local'&&e.mode==='jbl')return false;
+   if(GEO_CACHE.has(geoKey(e,e.a,e.b))||GEO_PENDING.has(geoKey(e,e.a,e.b)))return false;
+   const a=CITIES[e.a],b=CITIES[e.b];return box.contains([a.lat,a.lng])&&box.contains([b.lat,b.lng])&&kmBetween(coord(e.a),coord(e.b))<(e.mode==='ferry'?650:260);
+  }).sort((a,b)=>kmBetween(coord(a.a),coord(a.b))-kmBetween(coord(b.a),coord(b.b)));
+  if(!candidate.length)return;
+  const e=candidate[0],key=geoKey(e,e.a,e.b);bgBusy=true;bgRequests++;
+  try{const job=isRoad(e)?fetchRoad(e):isRail(e)?fetchRail(e):fetchFerry(e);GEO_PENDING.set(key,job);const got=await job;if(got)GEO_CACHE.set(key,got);else GEO_CACHE.set(key,{coords:e.mode==='ferry'?seaPath(e.a,e.b):snappedCorridor(e,e.a,e.b),quality:e.mode==='ferry'?'approximate sea corridor (no mapped OSM ferry way found)':isRail(e)?'approximate rail corridor (OSM track lookup unavailable)':'approximate road corridor (OSRM lookup unavailable)'});
+   if(map)drawNetwork(false);
+  }catch{}finally{GEO_PENDING.delete(key);bgBusy=false;}
+  if(map&&map.getZoom()>=7&&!result.length)scheduleBackgroundGeometry();
+ },1300);
+}
+function drawNetwork(load=true){
+ if(!map)return;networkLayer.clearLayers();stopLayer.clearLayers();
+ const zoom=map.getZoom(),emphasis=!!result.length,selectedIds=new Set();if(load&&!emphasis)scheduleBackgroundGeometry();if(result[selectedRoute])for(const l of result[selectedRoute].legs){selectedIds.add(l.from);selectedIds.add(l.to)}
+ edges.forEach(e=>{
+ if(!edgeEnabled(e))return;if(mapFilter==='jbl'&&e.mode!=='jbl'||mapFilter==='local'&&e.mode==='jbl')return;
+ if(zoom<6&&e.mode!=='jbl'&&!showAll)return;
+ if(zoom<7&&e.mode==='train'&&!showAll)return;
+ const A=CITIES[e.a],B=CITIES[e.b],coords=initialGeometry(e,e.a,e.b);
+ let line=L.polyline(coords,{color:colors[e.mode],weight:emphasis?1.05:e.mode==='jbl'?1.9:1.4,opacity:emphasis?.17:e.mode==='jbl'?.6:.44,dashArray:e.mode==='ferry'?'5 5':e.mode==='bus'?'4 4':e.mode==='walk'?'3 5':null,interactive:!emphasis,smoothFactor:1.5});
+ if(!emphasis)line.bindTooltip(`<b>${esc(A.name)} → ${esc(B.name)}</b><br>${esc(e.name)}<br>${esc(durationText(e))} · ${esc(fareText(e))}<br>${verificationHtml(e)}<br><small>${esc(GEO_CACHE.get(geoKey(e,e.a,e.b))?.quality||'geometry not yet matched; corridor may be approximate')}</small>`);
+ networkLayer.addLayer(line);
+ });
+ Object.values(CITIES).forEach(c=>{
+ const hops=reachDist[c.id],isStart=startFocus===c.id;
+ if(!showAll&&!c.jbl&&zoom<8&&!selectedIds.has(c.id)&&selectedCity!==c.id&&hops===undefined)return;
+ const active=selectedCity===c.id,routeStop=selectedIds.has(c.id),now=current()===c.id;
+ const klass=active?'target':isStart?'current':c.jbl?'hub':'';
+ const reachColor=hops===1?'#e03b88':hops===2?'#e8a317':hops===3?'#5b7cfa':hops>=4?'#7d8792':null;
+ const ring=routeStop?'box-shadow:0 0 0 2px #ffcf66;':'';
+ const fill=reachColor&&!active?`background:${reachColor};border-color:${hops>=4?'#65707c':'#fff'};${hops>=4?'opacity:.46;':''}`:'';
+ const icon=L.divIcon({className:'',html:`<div class="stop-icon ${klass}" style="${ring}${fill}"></div>`,iconSize:[18,18],iconAnchor:[9,9]});
+ const m=L.marker([c.lat,c.lng],{icon,zIndexOffset:active||routeStop?1500:0});
+ m.bindTooltip(esc(c.name)+(isStart?' · starting point (click to clear)':'')+(hops>0?' · '+(hops===1?'direct JBL bus':(hops-1)+' JBL layover'+(hops>2?'s':'')):'')+(active?' · click again to deselect':''),{direction:'top'});
+ m.on('click',ev=>{L.DomEvent.stopPropagation(ev);selectCityOnMap(c.id)});stopLayer.addLayer(m);
+ });
+ if(routeLayer)routeLayer.eachLayer(l=>{if(typeof l.bringToFront==='function')l.bringToFront()});
+}
+function drawRoute(refine=true){
+ if(!map)return;routeLayer.clearLayers();
+ const planned=S.days.flatMap(d=>d.legs).map(l=>({e:edges[l.edge],a:l.a,b:l.b})).filter(l=>l.e&&CITIES[l.a]&&CITIES[l.b]);
+ planned.forEach(l=>L.polyline(initialGeometry(l.e,l.a,l.b),{color:'#0b716e',weight:3,opacity:result.length?.26:.76,interactive:false,smoothFactor:1.1}).addTo(routeLayer));
+ const r=result[selectedRoute];if(!r){drawNetwork();geoStatus(missingLink?'missing network connection':'no route selected');if(missingLink){const A=CITIES[missingLink.a],B=CITIES[missingLink.b],pts=[[A.lat,A.lng],[B.lat,B.lng]];L.polyline(pts,{color:'#d62828',weight:5,opacity:.95,dashArray:'9 8',lineCap:'round',interactive:true}).bindTooltip(`Missing network link: ${esc(A.name)} ↔ ${esc(B.name)}`).addTo(routeLayer);[A,B].forEach(c=>L.circleMarker([c.lat,c.lng],{radius:7,color:'#b71c1c',weight:2,fillColor:'#fff',fillOpacity:1}).bindTooltip(esc(c.name)).addTo(routeLayer));}return}
+ r.legs.forEach((l,i)=>{
+ const coords=initialGeometry(l.e,l.from,l.to),c=colors[l.e.mode]||'#ffbb33';
+ // A slim halo is readable over Esri Terrain without overpowering the map.
+ L.polyline(coords,{color:'#101820',weight:5.4,opacity:.53,interactive:false,lineJoin:'round',smoothFactor:.7}).addTo(routeLayer);
+ L.polyline(coords,{color:c,weight:3.5,opacity:.97,interactive:false,lineJoin:'round',smoothFactor:.7,dashArray:l.e.mode==='ferry'?'7 5':l.e.mode==='walk'?'3 5':null}).bindTooltip(`${i+1}. ${esc(CITIES[l.from].name)} → ${esc(CITIES[l.to].name)}<br>${esc(l.e.name)} (${esc(l.e.mode)})<br>${esc(GEO_CACHE.get(geoKey(l.e,l.from,l.to))?.quality||'approximate connection')}`,{sticky:true}).addTo(routeLayer);
+ // A small numbered badge at the midpoint, rather than the previous large circles.
+ if(coords.length){const mid=coords[Math.floor(coords.length/2)];L.marker(mid,{interactive:false,keyboard:false,zIndexOffset:1400,icon:L.divIcon({className:'',html:`<div class="route-index" style="border-color:${c}">${i+1}</div>`,iconSize:[17,17],iconAnchor:[9,9]})}).addTo(routeLayer)}
+ });
+ routeLayer.eachLayer(l=>{if(typeof l.bringToFront==='function')l.bringToFront()});drawNetwork();
+ if(refine)refineSelected();
+}
+function exportJSON(){let b=new Blob([JSON.stringify({format:'jbl-atlas-v2',state:S},null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='jbl-japan-itinerary.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+function pdf(){if(!window.jspdf?.jsPDF){alert('PDF library unavailable; opening the browser print dialog instead. Choose Save as PDF.');window.print();return}let doc=new jspdf.jsPDF({unit:'mm',format:'a4'}),y=17;const line=(s,size=10,bold=false)=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);for(let text of doc.splitTextToSize(s,175)){if(y>275){doc.addPage();y=17}doc.text(text,17,y);y+=size*.48+1.6}};line('JAPAN JOURNEY ATLAS - JBL PASS ITINERARY',16,true);line(`${S.pass}-day ${S.passType==='weekday'?'Mon-Thu':'all-days'} pass | Published local fares / durations only`,10);y+=5;S.days.forEach((day,i)=>{const iso=dayISO(i)||planISO();line(`Day ${i+1} ${dayISO(i)} (${day.legs.filter(l=>edges[l.edge]?.mode==='jbl').length} JBL buses)`,13,true);day.legs.forEach((l,j)=>{const e=edges[l.edge];if(!e)return;line(`${j+1}. ${CITIES[l.a]?.name} to ${CITIES[l.b]?.name}`,10,true);line(`   ${e.mode.toUpperCase()} | ${e.name} | ${durationText(e,iso)} | ${fareText(e,iso)}`,9);const d=e.operatorData;if(d?.url)line(`   Source: ${d.url} | ${d.note||''}`,8);if(l.depart||l.arrive)line(`   User-entered schedule: ${l.depart||'?'} - ${l.arrive||'?'} ${l.night?'(overnight)':''}`,9)});if(day.notes)line(`Notes: ${day.notes}`,9);warnings(day,i).forEach(w=>line(`CHECK: ${w}`,9));y+=4});line('Values marked not yet operator-verified are omitted rather than estimated. Check operator source for service-day changes and seasonal conditions. JBL booking and eligibility: japanbuslines.com/en/buspass/',9);doc.save('jbl-japan-itinerary.pdf')}
+function init(){applyTheme(initialTheme(),{persist:false,refreshMap:false});const ids=Object.keys(CITIES).sort((a,b)=>CITIES[a].name.localeCompare(CITIES[b].name));let options=ids.map(id=>`<option value="${id}">${esc(CITIES[id].name)}${CITIES[id].jbl?' · JBL':''}</option>`).join('');$('from').innerHTML='<option value="">Choose starting city…</option>'+options;$('to').innerHTML='<option value="">Choose destination…</option>'+options;$('stopList').innerHTML=ids.map(id=>`<option value="${esc(CITIES[id].name)}"></option>`).join('');$('from').value=S.origin===null?'':(current()||'');updateReach();$('pass').value=S.pass;$('passType').value=S.passType;$('startDate').value=S.startDate;$('purchaseDate').value=S.purchaseDate;$('includeLocal').checked=S.includeLocal;document.querySelectorAll('[data-local-mode]').forEach(el=>el.checked=!!S.localModes[el.dataset.localMode]);setTransportMode(S.transportMode||'combined');$('modeJbl').onclick=()=>setTransportMode('combined');$('modeLocal').onclick=()=>setTransportMode('local');$('find').onclick=findRoute;$('swap').onclick=()=>{const a=$('from').value;$('from').value=$('to').value;$('to').value=a;S.origin=$('from').value||null;updateReach();save();findRoute()};$('search').onchange=()=>{let term=$('search').value.toLowerCase().trim();let found=ids.find(id=>CITIES[id].name.toLowerCase()===term)||ids.find(id=>CITIES[id].name.toLowerCase().includes(term));if(found){$('to').value=found;if($('from').value!==found)findRoute()}};$('pass').onchange=()=>{S.pass=+$('pass').value;save();renderDays()};$('passType').onchange=()=>{S.passType=$('passType').value;save();renderDays()};for(let f of ['startDate','purchaseDate'])$(f).onchange=()=>{S[f]=$(f).value;save();renderDays();renderRoutes();renderOperatorAudit()};$('includeLocal').onchange=()=>{if(S.transportMode==='local')$('includeLocal').checked=true;S.includeLocal=$('includeLocal').checked;result=[];missingLink=null;searchDiagnostic='';save();drawNetwork();renderRoutes()};document.querySelectorAll('[data-local-mode]').forEach(el=>el.onchange=()=>{S.localModes[el.dataset.localMode]=el.checked;result=[];missingLink=null;searchDiagnostic='';save();drawNetwork();if($('from').value&&$('to').value)findRoute();else renderRoutes()});$('from').onchange=()=>{S.origin=$('from').value||null;selectedCity=null;result=[];missingLink=null;searchDiagnostic='';$('to').value='';save();updateReach();renderRoutes();drawNetwork()};$('themeToggle').onclick=toggleTheme;$('addDay').onclick=()=>{S.days.push({notes:'',legs:[]});S.activeDay=S.days.length-1;save();renderDays();$('from').value=current()||'';updateReach();drawNetwork()};$('clear').onclick=()=>{if(confirm('Clear this itinerary?')){S=normalizeState({...structuredClone(defaultState),pass:S.pass,passType:S.passType,includeLocal:S.includeLocal,transportMode:S.transportMode,localModes:S.localModes});save();result=[];$('from').value=S.origin||'';updateReach();renderDays();renderRoutes();drawNetwork()}};$('exportJson').onclick=exportJSON;$('importJson').onclick=()=>$('fileInput').click();$('fileInput').onchange=async ev=>{let f=ev.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text());if(d.format!=='jbl-atlas-v2'||!Array.isArray(d.state?.days))throw Error('Not a v2 itinerary backup');S=normalizeState(d.state);save();location.reload()}catch(err){alert('Unable to import: '+err.message)}};$('pdf').onclick=pdf;$('print').onclick=()=>window.print();$('clearSelection').onclick=clearSelection;$('clearStart').onclick=clearStart;$('mapFit').onclick=()=>map?.fitBounds([[25.5,127],[45.8,146]],{padding:[15,15]});$('showAllStops').onchange=()=>{showAll=$('showAllStops').checked;drawNetwork()};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{mapFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(n=>n.classList.toggle('active',n===b));drawNetwork()});initMap();if(S.transportMode==='local'&&map)map.setZoom(7);renderDays();renderRoutes();renderOperatorAudit();}
+init();
+</script></body></html>
